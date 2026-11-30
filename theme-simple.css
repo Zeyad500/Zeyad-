@@ -408,6 +408,16 @@ input::placeholder{color:#88796f}
  .archive-vote-title strong{color:#4d292d}
  .official-result-card{padding:15px}
 }
+@media(max-width:360px){
+ .student-page .file-heading,.host-page .file-heading{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+ .student-page .file-heading>div:first-child,.host-page .file-heading>div:first-child{width:100%;min-width:0}
+ .student-page .file-heading h1,.host-page .file-heading h1{font-size:2.45rem;overflow-wrap:break-word}
+ .student-page .file-heading .clock-box,.host-page .file-heading .clock-box{align-self:flex-end;min-width:116px;max-width:160px;padding:7px 12px}
+ .student-page .masthead .brand-copy strong,.host-page .masthead .brand-copy strong{font-size:1.13rem}
+ .student-page .masthead .brand-copy small,.host-page .masthead .brand-copy small{display:none}
+ .student-page .masthead nav,.host-page .masthead nav{gap:5px}
+ .student-page .nav-join,.host-page .nav-join{font-size:.57rem;padding:5px 6px}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 /* Projector-only density: show the full first question and reference tables at 1280×800. */
