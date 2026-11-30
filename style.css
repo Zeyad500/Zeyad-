@@ -80,3 +80,65 @@ button,.archive-action{display:inline-flex;gap:13px;align-items:center;justify-c
 .projection .stats-footer strong{font-size:.93rem}
 .projection .minute-warning{padding:7px 9px;min-width:190px}
 @media print{body{background:#fff;color:#1d1d1c}body:before{display:none}.masthead,.archive-footer,.host-controls,button,.answer-area,.student-topline,.stage-nav{display:none!important}.archive-reveal,.solution-list,.archive-solution-file details,.rule-panel,.given-panel,.ref-card,.story-panel{background:#fff;color:#222;box-shadow:none}.archive-reveal-portrait img{filter:none}.archive-solutions details{break-inside:avoid}}
+
+/* StatCrime · official instructor project additions — retain archival GUI unchanged. */
+.assignment-answer{border-top:6px solid #2848d6;gap:14px}
+.assignment-answer .eyebrow{color:#374e97}
+.assignment-answer p{font:.85rem/1.55 var(--mono);color:#454139;margin:4px 0}
+.assignment-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+.assignment-fields label,.assignment-answer>label{display:flex;flex-direction:column;gap:7px;font:700 .72rem var(--mono);color:#44423a;letter-spacing:.03em;width:100%}
+.assignment-fields input,.assignment-answer input#test-stat{display:block;width:100%;margin-top:7px;border:1px solid #b3ac9f;background:#fff;color:#292722;min-height:48px;border-radius:2px}
+.assignment-decision{border:1px solid #aaa393;padding:14px;width:100%;margin:4px 0;background:#f6f1e5}
+.assignment-decision legend{font:700 .71rem var(--mono);color:#47433b;padding:0 6px}
+.assignment-decision label{display:flex;align-items:center;gap:10px;font:.82rem/1.5 var(--mono);padding:10px;border-bottom:1px solid #ddd2c3;color:#34322d;cursor:pointer}
+.assignment-decision label:last-child{border-bottom:0}
+.assignment-decision input{width:18px;height:18px;accent-color:var(--blue);flex-shrink:0}
+.official-double-tables{display:grid;grid-template-columns:1fr 1fr;gap:10px;grid-column:1/-1;min-width:0}
+.official-double-tables>.ref-card{min-width:0}
+.official-double-tables .focused-table{font-size:.59rem}
+.official-double-tables .focused-table td,.official-double-tables .focused-table th{padding:4px 3px}
+.official-report-section{max-width:1220px;margin:48px auto 24px}
+.official-report-section .archive-section-heading{align-items:end}
+.official-report-intro{font:.81rem/1.75 var(--mono);color:#dcd6c9;max-width:1100px;margin:13px 0 30px}
+.official-result-card{background:#efe8d9;color:#29261e;padding:24px 26px 21px;margin:17px 0;border-left:5px solid #3455ca;box-shadow:0 7px 20px #0004;break-inside:avoid}
+.official-result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #b9ac9a;padding-bottom:12px}
+.official-result-head .eyebrow{color:#565248;font-size:.66rem}
+.official-type{font:.63rem var(--mono);color:#2447b2;border:1px solid #869bcb;padding:5px 9px;white-space:nowrap}
+.official-result-card h3{font:400 clamp(1.8rem,3.5vw,3rem)/1.1 var(--serif);color:#26241f;margin:13px 0 20px}
+.official-result-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:18px}
+.official-result-working{display:flex;flex-direction:column;gap:13px}
+.official-result-working p{display:flex;flex-direction:column;gap:5px;margin:0;font:.81rem/1.65 var(--mono);color:#292723}
+.official-result-working p strong{font:700 .66rem var(--mono);color:#555048;letter-spacing:.06em}
+.official-final{display:inline-block;background:#d9e0f3;border-left:4px solid #3755ba;padding:7px 9px;font-weight:700!important;color:#1b326e}
+.official-graph{background:#fbf5e8;padding:13px;border:1px solid #d0c7b5;min-width:0}
+.official-graph .eyebrow{color:#5c5348}
+.official-graph svg{display:block;width:100%;height:auto;max-height:190px}
+.official-graph-caption{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.official-graph-caption span{font:.6rem/1.45 var(--mono);color:#625c50;display:flex;flex-direction:column}
+.official-graph-caption b{color:#28345f;font-size:.78rem}
+.official-test-decision{display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:#fbf5e8;border:1px solid #d5c6b7;padding:12px}
+.official-test-decision span{font:.71rem var(--mono);color:#41413d}
+.official-test-decision strong{padding:5px 9px;font:.74rem var(--mono)}
+.official-test-decision small{width:100%;color:#5b5449}
+.is-significant{background:#dcece0;color:#1c6a33}
+.is-not-significant{background:#f2e2cd;color:#86511d}
+.official-hypotheses{padding:18px;background:#cbdbe6;color:#242b40;border:1px solid #adbec9}
+.official-hypotheses .eyebrow{color:#2b4591}
+.official-hypotheses p{font:.81rem/1.5 var(--mono);color:#242b40}
+.official-alpha{border-top:1px solid #a9b9c6;padding-top:10px;font:.67rem var(--mono);color:#3c4c64}
+.official-conclusion{border-top:1px solid #b8aa96;padding-top:13px;margin-top:19px}
+.official-conclusion>strong{font:.69rem var(--mono);color:#3251af}
+.official-conclusion p{font:.83rem/1.65 var(--mono);margin:6px 0;color:#302c26}
+.official-conclusion small{font:.7rem/1.6 var(--mono);color:#5f594e}
+.official-reference{font:.66rem/1.6 var(--mono);color:#605a4d;margin:12px 0 0}
+.official-interpretation{padding:25px;background:#2848d6;color:white;margin:45px auto;max-width:1220px}
+.official-interpretation h2{margin:0}
+.official-interpretation p{font:.85rem/1.7 var(--mono);max-width:950px}
+.official-interpretation button{margin-top:8px}
+.report-page .official-report-intro h1{margin:9px 0}
+.report-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #555249;padding:20px 0}
+.report-foot{padding:20px 0}
+.report-foot a{color:#f6e933;font:.82rem var(--mono)}
+@media(max-width:800px){.official-result-grid{grid-template-columns:1fr}.official-double-tables{grid-template-columns:1fr}.official-graph-caption{gap:4px}.official-result-card{padding:17px}.official-report-section .archive-section-heading{flex-direction:column;align-items:flex-start}}
+@media(max-width:540px){.assignment-fields{grid-template-columns:1fr}.official-result-head{align-items:flex-start;flex-direction:column}.official-graph{padding:5px}.official-graph-caption b{font-size:.7rem}.report-topline{flex-wrap:wrap}}
+@media print{.report-page,.student-page,.host-page{background:#fff!important;color:#222!important}.official-result-card{border:1px solid #aaa;box-shadow:none!important;page-break-inside:avoid}.official-report-section{margin:10px auto}.official-graph svg{max-height:135px}.official-interpretation{color:#111!important;background:#fff!important}}
