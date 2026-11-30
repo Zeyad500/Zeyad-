@@ -1,5 +1,6 @@
 /* StatCrime — instructor-aligned CI and hypothesis-testing investigation */
 import { OFFICIAL_GIVENS,OFFICIAL_TITLES,OFFICIAL_GOALS } from '/assignment.js';
+import { BEGINNER,BEGINNER_OPENING } from '/beginner.js';
 const root=document.getElementById('app');const ORIGIN=location.origin;
 let route='home',roomCode='',hostToken='',studentToken='',snapshot=null,channel=null,pollBusy=false,selectedConviction='',clockInterval=null,selectedHint='',serverClockOffsetMs=0,serverClockEpochMs=0,serverClockPerformanceAt=0,hostActionInFlight=false;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -125,7 +126,7 @@ function attendancePanel(s){
  return '<details class="host-attendance"><summary>INVESTIGATOR STATUS · '+answered.length+' answered · '+pending.length+' waiting</summary><div class="attendance-groups"><div><h3>Answered ('+answered.length+')</h3>'+ (answered.length?answered.map(p=>'<span class="attendance-name completed">'+esc(p.name)+' <small class="attendance-tag">#'+esc(p.tag||'')+'</small></span>').join(''):'<p>No submissions yet.</p>')+'</div><div><h3>Still to answer ('+pending.length+')</h3>'+(pending.length?pending.map(p=>'<span class="attendance-name pending">'+esc(p.name)+' <small class="attendance-tag">#'+esc(p.tag||'')+'</small></span>').join(''):'<p>Everyone has answered.</p>')+'</div></div></details>';
 }
 
-function intro(){return '<section class="archive-intro"><div class="archive-breadcrumb">MUSEUM / SECURITY / INVESTIGATION / NO. 001</div><div class="archive-headrow"><div><span class="eyebrow">CASE STUDY · LIVE STATISTICS</span><h1>The Midnight <em>Heist</em></h1></div><div class="archive-date">ARCHIVE ENTRY<br>28 / NOV / 2026<br>STATUS: UNSOLVED</div></div><div class="archive-description"><p>At 12:20 AM, a rare diamond disappears from its museum display. Only three people had access. The first report is incomplete, and the clock cannot be trusted.</p><p>Open the investigation record. Examine five evidence files, solve each statistical question, compare the clues, and cast one final conviction.</p></div>'+archivalCollage('home')+'</section>'+
+function intro(){return '<section class="archive-intro"><div class="archive-breadcrumb">MUSEUM / SECURITY / INVESTIGATION / NO. 001</div><div class="archive-headrow"><div><span class="eyebrow">CASE STUDY · LIVE STATISTICS</span><h1>The Midnight <em>Heist</em></h1></div><div class="archive-date">ARCHIVE ENTRY<br>28 / NOV / 2026<br>STATUS: UNSOLVED</div></div><div class="archive-description"><p>At 12:20 AM, a rare diamond disappears from its museum display. Only three people had access. The first report is incomplete, and the clock cannot be trusted.</p><p>Become a detective. First learn the idea in plain words, then solve the calculation. Each completed file unlocks a real case document for your evidence locker. Collect the clues before you convict anyone.</p></div>'+archivalCollage('home')+'</section>'+
  '<section class="archive-suspects-section" id="suspects"><div class="archive-section-heading"><div><span class="eyebrow">ARCHIVE / PERSONNEL</span><h2>Persons of interest</h2></div><span>THREE NAMES / ONE EVENT / NO ASSUMPTIONS</span></div>'+suspects()+'</section>'+
  '<section class="archive-timeline" id="investigation-map"><div class="archive-section-heading"><div><span class="eyebrow">DOCUMENT INDEX</span><h2>Five evidence files</h2></div><span>OPENED SEQUENTIALLY DURING THE SESSION</span></div><div class="case-map-list">'+OFFICIAL_TITLES.map((n,i)=>'<div class="archive-index-row"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+esc(n)+'</span><small>EXHIBIT '+String(i+1).padStart(2,'0')+'</small></div>').join('')+'</div></section>'+
  '<div class="archive-access-grid"><section id="joinarea" class="archive-access archive-access--student"><span class="eyebrow">ACCESS 01 / INVESTIGATOR</span><h3>Enter the case.</h3><p>Type the code your host displays. Your responses remain private until the final review.</p><label for="room-input">SESSION CODE</label><input id="room-input" maxlength="6" autocomplete="off" placeholder="ABC123"/><button onclick="joinRoomFromHome()" class="archive-action">JOIN INVESTIGATION <span>↗</span></button></section>'+
@@ -188,6 +189,43 @@ function reveal(s){if(s.mode==='assignment')return officialReveal(s);return '<se
  '<section class="solution-list archive-solutions"><div class="archive-section-heading"><div><span class="eyebrow">STATISTICS / FULL METHOD</span><h2>All solutions, filed.</h2></div><button class="archive-action archive-action--yellow" onclick="window.print()">PRINT REPORT ↗</button></div>'+
  [1,2,3,4,5].map(l=>'<section class="archive-solution-file"><h3><span>'+String(l).padStart(2,'0')+'</span>'+esc(levelNames[l-1])+'</h3>'+s.solutions.filter(x=>x.id.startsWith(String(l))).filter(x=>s.mode==='comprehensive'||['A','B','C'].includes(x.id.slice(-1))).map(x=>{const q=s.questions.find(v=>v[0]===x.id);return '<details><summary>'+esc(x.id)+' / '+esc(q?.[2]||'Solution')+'</summary><div><p><b>RULE</b> '+esc(x.formula)+'</p><p><b>CALCULATION</b> '+esc(x.working)+'</p><p><b>ANSWER</b> '+esc(x.answer)+'</p><p>'+esc(x.note)+'</p></div></details>'}).join('')+'</section>').join('')+'</section>'}
 
+function beginnerBrief(q,short=false){
+ const b=BEGINNER[q[0]];if(!b)return '';
+ if(short)return '<div class="concept-ribbon"><span>THE DETECTIVE QUESTION</span><b>'+esc(b.headline)+'</b><small>'+esc(b.meaning)+'</small></div>';
+ return '<section class="detective-brief" aria-label="Simple explanation of this evidence"><div class="detective-brief-head"><span class="eyebrow">CASE BRIEFING / BEFORE YOU CALCULATE</span><strong>'+esc(b.headline)+'</strong></div><p>'+esc(b.meaning)+'</p><p class="detective-analogy">'+esc(b.human)+'</p><details class="detective-steps" open><summary>HOW TO SOLVE IT · THREE SMALL STEPS</summary><ol>'+b.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></details><div class="detective-meaning"><b>WHY THIS MATTERS</b><span>'+esc(b.why)+'</span></div></section>';
+}
+function evidenceFacsimile(clue){
+ const id=clue.id;
+ if(id==='1M')return '<div class="evidence-facsimile"><div class="fake-doc-title">SECURITY / RADIO DISPATCH <span>ENTRY 042</span></div><div class="fake-doc-row"><span>00:09</span><b>Panel alarm</b><em>UNVERIFIED</em></div><div class="fake-doc-row confirmed"><span>00:20</span><b>Adam on scene</b><em>RADIO SYNC ✓</em></div><div class="fake-doc-note">Radio receiver clock / independently synchronized</div></div>';
+ if(id==='2M')return '<div class="evidence-facsimile"><div class="fake-doc-title">MAINTENANCE REQUEST <span>NO. 0091</span></div><div class="fake-doc-row"><span>22:40</span><b>Panel time drift reported</b><em>OPEN</em></div><div class="fake-doc-tape">CHECK AGAINST SECOND CLOCK</div><div class="fake-doc-note">Repair authorization pending · signature on file</div></div>';
+ if(id==='3V')return '<div class="evidence-facsimile"><div class="fake-doc-title">CALIBRATION TRACE <span>SECURITY S-09</span></div><svg class="evidence-trace" viewBox="0 0 340 75" preserveAspectRatio="none" role="img" aria-label="Irregular calibration error signal"><path d="M0 20H340 M0 40H340 M0 60H340" stroke="#aaa695" stroke-width="1" fill="none"/><polyline points="0,40 27,38 55,51 80,12 111,46 130,33 150,66 173,19 194,52 220,17 244,49 265,33 291,62 316,19 340,36" stroke="#315969" stroke-width="3" fill="none"/></svg><div class="fake-doc-stamp">OUT OF TOLERANCE</div></div>';
+ if(id==='3W')return '<div class="evidence-facsimile clock-proof"><div class="fake-doc-title">TWO INDEPENDENT TIME SOURCES <span>CASE EVENT 001</span></div><div class="clock-comparison"><div><small>MUSEUM PANEL</small><strong>00:09</strong><span>UNRELIABLE</span></div><div><small>REFERENCE CLOCK</small><strong>00:13</strong><span>VERIFIED</span></div></div><div class="fake-doc-note">Verified alarm → guard arrival at 00:20 = 7 minutes</div></div>';
+ if(id==='4P')return '<div class="evidence-facsimile"><div class="fake-doc-title">AUDIT EXCEPTION REGISTER <span>100 RECORDS</span></div><div class="audit-records">'+Array.from({length:50},(_,i)=>'<i class="'+(i<12?'fault':'')+'"></i>').join('')+'</div><div class="fake-doc-note">12 shaded blocks represent 24 records flagged for manual verification in a 100-record sample. The specific theft-night record is on the exception list.</div></div>';
+ if(id==='5P')return '<div class="evidence-facsimile"><div class="fake-doc-title">RESTRICTED AREA LOG <span>IDENTITY REDACTED</span></div><div class="fake-doc-row confirmed"><span>00:14</span><b>VAULT DOOR</b><em>BADGE C-03</em></div><div class="fake-doc-row"><span>00:16</span><b>LOADING DOCK</b><em>VIDEO RECORD</em></div><div class="fake-doc-tape">BADGE OWNER: █████████</div></div>';
+ return '';
+}
+
+function evidenceArtifact(clue,mini=false){
+ if(!clue)return '';
+ return '<article class="evidence-reward '+(mini?'evidence-reward--mini':'')+'"><div class="reward-head"><span>STATCRIME / ARCHIVE ACCESS</span><span class="reward-file-id">FILE '+esc(clue.id)+'</span></div><div class="reward-stamp">'+esc(clue.tag)+'</div><div class="reward-document"><div><span class="eyebrow">RETRIEVED DOCUMENT · '+esc(clue.type)+'</span><h3>'+esc(clue.title)+'</h3></div><div class="reward-time">'+esc(clue.stamp)+'</div></div>'+evidenceFacsimile(clue)+'<p class="reward-copy">'+esc(clue.body)+'</p><div class="reward-reason"><b>WHAT DOES THIS CHANGE?</b><p>'+esc(clue.connection)+'</p></div></article>';
+}
+function uniqueClues(s){
+ const entries=[...(Array.isArray(s.caseBoard)?s.caseBoard:[]),...(Array.isArray(s.me?.unlockedEvidence)?s.me.unlockedEvidence:[])];
+ const out=[],ids=new Set();for(const c of entries){if(c&&!ids.has(c.id)){ids.add(c.id);out.push(c)}}return out.sort((a,b)=>['1M','2M','3V','3W','4P','5P'].indexOf(a.id)-['1M','2M','3V','3W','4P','5P'].indexOf(b.id));
+}
+function evidenceLocker(s){
+ if(s.mode!=='assignment')return '';
+ const clues=uniqueClues(s),earned=new Set(clues.map(c=>c.id)),all=['1M','2M','3V','3W','4P','5P'];
+ return '<section class="evidence-locker" id="caseboard" aria-label="Investigator evidence locker"><div class="evidence-locker-heading"><div><span class="eyebrow">YOUR INVESTIGATION / KEEP THE CLUES</span><h2>Evidence locker.</h2><p>These are physical records you have unlocked or the class has reviewed. Use them to decide whom to convict.</p></div><strong>'+clues.length+' <small>/ 6 DOCUMENTS</small></strong></div>'+
+ '<div class="evidence-ledger">'+all.map((id,i)=>'<div class="evidence-ledger-entry '+(earned.has(id)?'is-found':'')+'"><span>'+String(i+1).padStart(2,'0')+'</span><b>'+esc(earned.has(id)?clues.find(x=>x.id===id).title:'SEALED · '+id)+'</b><small>'+(earned.has(id)?'RECOVERED':'LOCKED')+'</small></div>').join('')+'</div>'+
+ '<div class="evidence-reward-grid">'+clues.map(c=>evidenceArtifact(c)).join('')+'</div></section>';
+}
+function currentEvidenceReveal(s){
+ const items=Array.isArray(s.currentEvidence)?s.currentEvidence:[];
+ if(s.mode!=='assignment'||!items.length)return '';
+ return '<section class="new-evidence-stage"><div class="new-evidence-heading"><span class="eyebrow">SEALED FILE RELEASED / EVERYONE CAN NOW INSPECT IT</span><h2>New evidence recovered.</h2><p>The statistics pointed us toward this physical record. Now use the record to make sense of the suspects.</p></div><div class="new-evidence-grid">'+items.map(x=>evidenceArtifact(x)).join('')+'</div></section>';
+}
+
 function officialAnswerBox(q,s){
  const id=q[0],kind=q[6],done=Object.prototype.hasOwnProperty.call(s.me?.answers||{},id);
  const timedOut=Number(s.timeRemaining)<=0||s.paused;
@@ -198,9 +236,9 @@ function officialAnswerBox(q,s){
  }else{
   html+='<p>Calculate the test statistic, then select your conclusion at <b>α=0.05</b>.</p><label for="test-stat">TEST STATISTIC<input id="test-stat" inputmode="decimal" autocomplete="off" placeholder="Z, t or χ² result" value="'+esc(saved.statistic||'')+'" '+(done||timedOut?'disabled':'')+'/></label><fieldset class="assignment-decision"><legend>DECISION ABOUT H₀</legend><label><input type="radio" name="assignment-decision" value="reject" '+(saved.decision==='reject'?'checked':'')+' '+(done||timedOut?'disabled':'')+'/> Reject H₀ (significant)</label><label><input type="radio" name="assignment-decision" value="fail" '+(saved.decision==='fail'?'checked':'')+' '+(done||timedOut?'disabled':'')+'/> Fail to reject H₀ (not significant)</label></fieldset>';
  }
- if(done)html+='<div class="success-msg">Both required fields have been submitted. The worked answer and graph will appear at the final review.</div>';
+ if(done)html+='<div class="success-msg">'+(s.me?.answerStatus?.[id]?'Correct! You recovered a new physical record.':'Attempt recorded. The evidence has been released, and we will explain the math at the end.')+'</div><a href="#caseboard" class="open-caseboard">OPEN YOUR UNLOCKED EVIDENCE ↓</a>';
  else html+='<button class="archive-action archive-action--yellow answer-submit" onclick="submitOfficial(&quot;'+esc(id)+'&quot;,&quot;'+(kind==='official-ci'?'ci':'test')+'&quot;)" '+(timedOut?'disabled':'')+'>SUBMIT BOTH FIELDS ↗</button>';
- return html+'<small class="quiet">Each question has six minutes. Your work is private; the host advances the case.</small></div>';
+ return html+'<div id="assignment-feedback" role="status" aria-live="polite"></div><small class="quiet">You have up to three tries in six minutes. A correct calculation opens a sealed record. Your final answer is still graded.</small></div>';
 }
 window.submitOfficial=async(id,kind)=>{
  try{
@@ -214,8 +252,10 @@ window.submitOfficial=async(id,kind)=>{
    if(!statistic||!Number.isFinite(Number(statistic))||!decision)throw Error('Enter the test statistic and choose Reject or Fail to Reject.');
    answer={statistic,decision};
   }
-  await api('answer',{code:roomCode,token:studentToken,qid:id,value:JSON.stringify(answer)});
+  const response=await api('answer',{code:roomCode,token:studentToken,qid:id,value:JSON.stringify(answer)});
+  if(!response.submitted){const box=document.querySelector('#assignment-feedback');if(box)box.innerHTML='<div class="guided-feedback"><b>NOT QUITE — TRY AGAIN</b><p>'+esc(response.feedback||'Recheck your equation.')+'</p><small>'+Number(response.triesLeft||0)+' attempt(s) remaining</small></div>';return}
   await sync(true);
+  const el=document.querySelector('#caseboard');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
  }catch(e){error(e)}
 };
 
@@ -227,11 +267,11 @@ function activeEvidence(s,mode){
  const hero='<div class="evidence-hero"><div class="archive-photo-mat">'+photo+'<div class="archive-photo-index">CATALOGUED / 001-'+String(l).padStart(2,'0')+'</div></div>'+story+'</div>';
  const question='<section class="main-question"><div class="archive-question-number">'+q[0]+'</div><div><span class="eyebrow">QUESTION '+q[0]+' / '+esc(q[2])+'</span><h2>'+esc(q[2])+'</h2><p>'+esc(q[3])+'</p></div></section>';
  const worksheet='<div class="education-row"><div class="archive-worksheet-label">ANALYSIS SHEET <span>'+q[0]+' / STATISTICS</span></div>'+givens(q)+rulePanel(q)+ref+'</div>';
- if(mode==='projection')return '<section class="evidence-screen archive-evidence-screen">'+stageNav(s)+header+(l===1&&s.questionIndex===0?'<div class="opening-suspects"><span class="eyebrow">THE THREE PERSONS OF INTEREST</span>'+suspects(true)+'</div>':'')+hero+question+worksheet+'<div class="stats-bottom">'+counters(s)+warning()+'</div></section>';
- if(mode==='host')return '<section class="evidence-screen archive-evidence-screen host-evidence">'+header+hero+question+worksheet+'<div class="stats-bottom">'+counters(s)+warning()+'</div></section>';
+ if(mode==='projection')return '<section class="evidence-screen archive-evidence-screen">'+stageNav(s)+header+(s.mode==='assignment'?beginnerBrief(q,true):'')+(l===1&&s.questionIndex===0?'<div class="opening-suspects"><span class="eyebrow">THE THREE PERSONS OF INTEREST</span>'+suspects(true)+'</div>':'')+hero+question+worksheet+'<div class="stats-bottom">'+counters(s)+warning()+'</div></section>';
+ if(mode==='host')return '<section class="evidence-screen archive-evidence-screen host-evidence">'+header+(s.mode==='assignment'?beginnerBrief(q,true):'')+hero+question+worksheet+'<div class="stats-bottom">'+counters(s)+warning()+'</div></section>';
  const done=Object.prototype.hasOwnProperty.call(s.me?.answers||{},q[0]),timedOut=Number(s.timeRemaining)<=0;
  const answer=s.mode==='assignment'?officialAnswerBox(q,s):'<div class="answer-area archive-answer-form">'+(q[7]?'<fieldset class="choice-fieldset"><legend>YOUR ANSWER / QUESTION '+q[0]+'</legend><div class="option-stack">'+q[7].map((opt,i)=>'<label><input type="radio" name="choice" value="'+i+'" '+(done?'disabled':'')+' '+(String(s.me?.answers?.[q[0]])===String(i)?'checked':'')+'/> '+esc(opt)+'</label>').join('')+'</div></fieldset>':'<label for="answer-field">YOUR ANSWER / QUESTION '+q[0]+'</label><input id="answer-field" inputmode="decimal" autocomplete="off" placeholder="Enter your calculated result" value="'+esc(s.me?.answers?.[q[0]]||'')+'" '+(done||timedOut||s.paused?'disabled':'')+'/>')+(done?'<div class="success-msg">Recorded in the case file. The answer key remains sealed until the reveal.</div>':'<button class="answer-submit archive-action archive-action--yellow" onclick="submitAnswer(&quot;'+q[0]+'&quot;,'+(q[7]?'true':'false')+')" '+(timedOut||s.paused?'disabled':'')+'>SUBMIT TO ARCHIVE <span>↗</span></button>')+'<span class="quiet">'+(timedOut?'The six-minute window is closed.':s.paused?'The host has paused the timer.':'One submission per question. Your answer is private.')+'</span></div>';
- return '<section class="mobile-evidence archive-mobile-evidence">'+header+'<div class="archive-student-evidence">'+photo+story+'</div>'+question+'<div class="education-mobile">'+givens(q)+rulePanel(q)+ref+'</div>'+warning()+answer+'</section>';
+ return '<section class="mobile-evidence archive-mobile-evidence">'+header+(s.mode==='assignment'?beginnerBrief(q):'')+'<div class="archive-student-evidence">'+photo+story+'</div>'+question+'<div class="education-mobile">'+givens(q)+rulePanel(q)+ref+'</div>'+warning()+answer+'</section>';
 }
 
 window.submitAnswer=async(qid,isChoice)=>{try{let val=isChoice?document.querySelector('input[name="choice"]:checked')?.value:document.querySelector('#answer-field')?.value;if(val==null||String(val).trim()==='')throw Error('Enter or select an answer before submitting.');await api('answer',{code:roomCode,token:studentToken,qid,value:String(val)});await sync(true)}catch(e){error(e)}};
@@ -244,7 +284,7 @@ function hintPanel(s,mode){
  let answer='';
  if(mode==='student'){const done=Object.prototype.hasOwnProperty.call(s.me?.answers||{},'H'+s.level);
  answer=done?'<div class="success-msg">Your interpretation has been filed. Wait for the host.</div>':'<fieldset class="hint-options"><legend>YOUR INTERPRETATION</legend>'+h.options.map((o,i)=>'<label><input type="radio" name="hint-answer" value="'+i+'" '+(timedOut||s.paused?'disabled':'')+'/> '+esc(o)+'</label>').join('')+'</fieldset><button class="answer-submit archive-action archive-action--yellow" onclick="submitHint()" '+(timedOut||s.paused?'disabled':'')+'>FILE INTERPRETATION ↗</button>'}
- return '<section class="hint-scene archive-hint-scene">'+header+'<div class="archive-hint-photo">'+evidencePicture(s.level)+'</div>'+prompt+(mode==='student'?'<div class="archive-hint-answer">'+answer+'</div>':'<div class="archive-hint-progress">'+counters(s)+'</div>')+'</section>'
+ return '<section class="hint-scene archive-hint-scene">'+header+'<div class="archive-hint-photo">'+evidencePicture(s.level)+'</div>'+prompt+(mode==='student'?'<div class="archive-hint-answer">'+answer+'</div>':'<div class="archive-hint-progress">'+counters(s)+'</div>')+currentEvidenceReveal(s)+'</section>'
 }
 
 window.submitHint=async()=>{try{const v=document.querySelector('input[name="hint-answer"]:checked')?.value;if(v==null)throw Error('Choose one interpretation.');await api('hint',{code:roomCode,token:studentToken,value:v});await sync(true)}catch(e){error(e)}};
@@ -298,6 +338,7 @@ function studentView(s){if(!s.me)return renderShell(studentJoin(),'student-page'
  else if(s.phase==='closed')body+='<section class="archive-phase"><span class="eyebrow">VERDICT / FILED</span><h1>Ballots <em>sealed.</em></h1><p>Wait for the host to publish the class percentages.</p></section>';
  else if(s.phase==='results')body+=voteBars(s)+'<p class="message-note">The culprit is still sealed. Wait for the host to unseal the case.</p>';
  else if(s.phase==='reveal')body+=voteBars(s)+reveal(s)+(s.me.grades?'<div class="score-card"><span class="eyebrow">YOUR RESULT</span><h3>STATISTICAL QUESTIONS CORRECT</h3><strong>'+Object.values(s.me.grades).filter(Boolean).length+' / '+Object.keys(s.me.grades).length+'</strong></div>':'');
+ if(s.mode==='assignment'&&!['lobby','reveal'].includes(s.phase))body+=evidenceLocker(s);
  renderShell(body+'<div id="error" role="status"></div>','student-page');
 }
 

@@ -1,23 +1,22 @@
 # StatCrime — The Midnight Heist
+### Guided detective edition · 30 November 2026
+Official Advanced Statistics and Probability live classroom project.
 
-**Official Advanced Statistics and Probability project · University classroom investigation.**
+## Classroom sequence
+1. Host creates a room; students join by code / QR.
+2. Host starts five evidence files covering six compulsory statistical analyses: 95% confidence intervals for mean, variance and proportion; 5% hypothesis tests for all three.
+3. Every question shows a plain-language detective question, brief explanation, three calculation steps, formula, labeled givens, focused reference table and six-minute timer.
+4. Students can try up to three times. A correct answer unlocks a tangible physical clue immediately; if all three attempts are wrong, the clue is still released so nobody loses the story, but it is NOT graded correct.
+5. Students keep earned records in an evidence locker. After every file, the host opens a short interpretation stage where that file's physical evidence is shown to the whole class.
+6. At the end, everyone convicts one suspect; the voting percentages appear before the verified culprit and instructor's six calculations / three interval graphs.
 
-## Current assignment mode (default)
+Clues unlock in this order: independent guard radio log, maintenance slip, variance calibration trace, corrected synchronized alarm time, audit exception sheet, redacted vault badge and camera log. The thief's identity is hidden until final reveal. All case names/data are fictional. Statistics points to unreliable measurement; independent records establish the culprit.
 
-Five evidence files contain six compulsory mathematical analyses: 95% confidence intervals for the **population mean (μ), variance (σ²), and proportion (p)**, plus hypothesis tests for **μ, σ², and p** at α=0.05. Students calculate both CI limits, or a test statistic and a reject/fail-to-reject decision. Each question has six minutes and is followed by a story inference prompt. The game ends with class conviction percentages, a verified culprit, three labeled confidence interval plots, and six worked answers.
+## Runtime architecture and limitations
+This branch is a Vercel **static frontend mirror**. Vercel hosts index.html, app.js, beginner.js, assignment.js, and style.css. Its vercel.json forwards API, websocket/event tokens and media requests to https://statcrime-the.hatchable.site.
 
-The host has a private printable **Instructor Results** page at `/report/ROOMCODE`; it requires a valid host token held in the browser where the room was created.
+The database, answer verification, server-side answer keys, retries, host authorization and votes **remain on Hatchable**. It is NOT a standalone Vercel backend and must not be deployed without the Hatchable service. Private server data and keys are intentionally NOT committed to this public frontend.
 
-Two legacy quiz modes (15 and 30 questions) remain optional practice.
+The original 15- and 30-question bank modes remain optional practice. The host can print six required analyses and interval charts at /report/ROOMCODE after creating a room. This route requires the creator's host token; student join codes never give access to instructor answers.
 
-## Deployment architecture
-
-This GitHub branch contains only the **static frontend**, under `index.html`, `app.js`, `style.css`, and `assignment.js`. Vercel hosts those files at **https://statcrime-museum.vercel.app**. The active server functions, participant records, voting, anti-duplicate submission controls and **private answer keys** remain on Hatchable at **https://statcrime-the.hatchable.site**. Rewrites configured in `vercel.json` proxy API, events and images to that service.
-
-**Important:** Vercel is a live frontend mirror, not an independent replacement for the Hatchable database or server. Do not shut down Hatchable. Instructor solutions are intentionally excluded from this public frontend tree.
-
-## Project caution
-
-The StatCrime museum case is fictional, and statistical anomalies do not establish criminal guilt. In this story, clock-error sampling exposes an unreliable alarm system; independent access-card and video records identify the culprit.
-
-Version: StatCrime v21, 2026-11-30. Branch `statcrime-live` is intentionally isolated from `main`.
+Branch: statcrime-live, isolated from main.
