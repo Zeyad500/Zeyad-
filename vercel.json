@@ -1,8 +1,37 @@
 {
   "version": 2,
-  "cleanUrls": true,
-  "trailingSlash": false,
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/api/:path*",
+      "destination": "https://statcrime-the.hatchable.site/api/:path*"
+    },
+    {
+      "source": "/__hatchable/:path*",
+      "destination": "https://statcrime-the.hatchable.site/__hatchable/:path*"
+    },
+    {
+      "source": "/media/:path*",
+      "destination": "https://statcrime-the.hatchable.site/media/:path*"
+    },
+    {
+      "source": "/host/:code",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/join/:code",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/present/:code",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/lab",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guide",
+      "destination": "/index.html"
+    }
   ]
 }

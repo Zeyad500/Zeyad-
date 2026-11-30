@@ -1,41 +1,26 @@
-# Virtual Business Twin
+# StatCrime — The Midnight Heist (Vercel frontend mirror)
 
-Virtual Business Twin is a financial decision-intelligence and simulation platform for individuals and businesses.
+Frozen frontend snapshot of the current StatCrime classroom investigation (Hatchable v19, 30 November 2026).
 
-It is designed to maintain a governed financial state, evaluate proposed decisions, simulate multiple scenarios, stress-test resilience, map external factors into financial impact, track decisions over time, and explain results without presenting unjustified certainty as fact.
+## Deployment
 
-## Current product scope
+This branch is for **StatCrime only** and does not modify the existing `main` branch of `Zeyad500/Zeyad-`.
 
-- Personal Financial Twin
-- Business Financial Twin
-- Financial dashboard and health overview
-- Decision simulator
-- Base / best / worst / stress / custom scenarios
-- What-if analysis
-- Sensitivity analysis
-- Stress testing
-- Risk and resilience scoring
-- Financial timeline projections
-- Financial goals and goal-impact simulation
-- Decision history and monitoring
-- External-factor impact mapping
-- AI-assisted financial explanations
-- Enterprise/API foundation
+Deploy directly to Vercel as a static website (no framework and no build command). The `vercel.json` rewrites send `/api/*`, `/__hatchable/*` and `/media/*` to the working Hatchable origin:
 
-## Architecture principle
+https://statcrime-the.hatchable.site
 
-The numerical engine owns calculations, scenario outputs, risk metrics and probabilities. AI is used for explanation, interpretation and insight generation; it must not invent probabilities or unsupported causal claims.
+## Runtime dependency (important)
 
-## Current deployment
+The real classroom database, server-side answer keys, host access validation, events and voting are **still hosted on Hatchable**. Vercel is an independently hosted frontend but **not yet an independent backend or disaster-recovery copy**. Do not remove the existing Hatchable deployment. This repo intentionally excludes server-side answer keys from a public branch.
 
-Production: https://virtual-business-twin.floot.app
+## Academic scope
 
-Development platform: Floot
+This is the existing game content. The newly provided instructor assignment on confidence intervals and tests of hypotheses has **not** been implemented yet.
 
-## Status
+## Files
 
-Active development. The application is currently in deployment hardening. Some advanced features and the full visual redesign are still being completed.
+- `index.html`, `app.js`, `style.css` — original frontend snapshot
+- `vercel.json` — Vercel routing and backend/media proxy
 
-## Repository note
-
-This repository is being used as the GitHub source-control home for the Virtual Business Twin project. The full Floot source snapshot will be synchronized as the deployment handoff progresses.
+Future content updates should modify a new reviewed commit rather than silently changing the course mathematics.
