@@ -51,15 +51,15 @@ function statTableConfig(id){
  if(['1B','1E','1F'].includes(id))return {type:'z',row:2.0,col:0,label:'Z table · Φ(2.00)',explain:'Read the intersection of z = 2.0 and column 0.00.'};
  if(['1D','2F'].includes(id))return {type:'z',row:1.0,col:0,label:'Z table · Φ(1.00)',explain:'For negative Z values, Φ(−z) = 1−Φ(z).'};
  if(['2A','2C','4A','4B','4C'].includes(id))return {type:'t',row:15,col:'0.025',label:'Student t table · df = 15',explain:'The highlighted 0.025 upper-tail column gives the 95% two-sided critical value.'};
- if(id==='5C')return {type:'chi',row:15,col:'0.025',label:'Chi-square table · lower-tail 0.025',explain:'Use the highlighted chi-square lower-tail critical value for 15 degrees of freedom.'};
- if(id==='5D')return {type:'chi-hi',row:15,col:'0.975',label:'Chi-square table · lower-tail 0.975',explain:'Use the highlighted higher cumulative chi-square critical value for 15 degrees of freedom.'};
+ if(id==='5C')return {type:'chi',row:15,col:'0.025',label:'2.5th percentile (lower-tail 0.025) · for UPPER CI limit',explain:'df = 15: highlighted χ² = 6.262. Divide (n−1)s² by 6.262 to calculate the UPPER confidence limit.'};
+ if(id==='5D')return {type:'chi-hi',row:15,col:'0.975',label:'97.5th percentile (lower-tail 0.975) · for LOWER CI limit',explain:'df = 15: highlighted χ² = 27.488. Divide (n−1)s² by 27.488 to calculate the LOWER confidence limit.'};
  if(id==='2E')return {type:'f',row:12,col:10,label:'F distribution · upper-tail 0.05',explain:'Numerator degrees of freedom are on the rows; denominator degrees of freedom are on the columns.'};
  return null;
 }
 function normCDF(x){let sign=x>=0?1:-1;x=Math.abs(x)/Math.SQRT2;let t=1/(1+.3275911*x);let y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return .5*(1+sign*y)}
 function statTable(q){if(!q)return '';
  const aliases={'1M':'4B','2M':'4B','4P':'5A'};
- if(q[0]==='3V')return '<div class="official-double-tables">'+statTable(['5C'])+statTable(['5D'])+'</div>';
+ if(q[0]==='3V')return '<div class="official-variance-reference"><p class="official-table-note">Both tables use <strong>lower-tail probabilities</strong>. The 2.5th percentile gives the denominator for the <strong>upper</strong> interval limit; the 97.5th percentile gives the denominator for the <strong>lower</strong> limit.</p><div class="official-double-tables">'+statTable(['5C'])+statTable(['5D'])+'</div></div>';
  if(aliases[q[0]])return statTable([aliases[q[0]]]);
  const c=statTableConfig(q[0]);if(!c)return '';let rows,cols,fn,rowWanted=c.row,colWanted=c.col,first='z';
  if(c.type==='z'){rows=Array.from({length:5},(_,i)=>((Math.round(c.row*10)-2+i)/10).toFixed(1));let start=Math.max(0,Math.min(5,c.col-2));cols=Array.from({length:5},(_,i)=>String(start+i).padStart(2,'0'));colWanted=String(c.col).padStart(2,'0');rowWanted=c.row.toFixed(1);fn=(r,k)=>normCDF(Number(r)+Number(k)/100).toFixed(4)}

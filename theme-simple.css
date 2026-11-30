@@ -296,6 +296,12 @@ input::placeholder{color:#88796f}
 .projection .main-question h2{font-size:1.45rem}
 .projection .rule-panel,.projection .given-panel,.projection .ref-card{padding:9px}
 .projection .given-cell strong{color:#56303a}
+/* Variance CI table directions — both chi-square columns are lower-tail probabilities. */
+.official-variance-reference{grid-column:1/-1;min-width:0}
+.official-table-note{background:#f6e8d8;border-left:4px solid #873d49;border-radius:7px;padding:9px 13px;margin:0 0 10px;color:#4e3431;font:500 .84rem/1.55 var(--sans)}
+.official-table-note strong{color:#71313c}
+.projection .official-table-note{font-size:.69rem;line-height:1.35;padding:6px 10px;margin-bottom:5px}
+@media(max-width:720px){.official-table-note{font-size:.77rem}}
 .projection .focused-table .intersection{color:#fff!important}
 .projection .stats-footer{padding:6px 10px}
 .projection .clock-box{border-radius:9px}
