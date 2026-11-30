@@ -92,8 +92,7 @@ function suspects(mini=false){return '<div class="suspects '+(mini?'suspects-min
 
 function heroPicture(){return archivalCollage('home')}
 
-function header(showNav=true){return '<a class="skip-link" href="#main-content">Skip to content</a><header class="masthead"><nav class="masthead-primary" aria-label="Primary"><a href="/">Explore</a><a href="/#investigation-map">Timeline</a><a href="/lab">Methods</a></nav><a class="brand" href="/" aria-label="StatCrime home"><span class="brand-circle">sc</span></a><nav class="masthead-secondary" aria-label="Secondary"><a href="/guide">About the case</a><a href="/#joinarea">Join</a></nav></header>'}
-
+function header(showNav=true){return '<a class="skip-link" href="#main-content">Skip to content</a><header class="masthead"><a href="/" class="brand" aria-label="StatCrime home"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-copy"><strong>StatCrime</strong><small>The Midnight Heist</small></span></a><nav class="masthead-primary" aria-label="Main navigation"><a href="/">Home</a><a href="/#investigation-map">Case files</a><a href="/lab">Study guide</a><a href="/guide">About</a></nav><a class="nav-join" href="/#joinarea">Join investigation</a></header>'}
 function renderShell(content,cls=''){root.innerHTML='<div class="app-shell '+cls+'">'+header(true)+'<main id="main-content">'+content+'</main><footer class="archive-footer"><span>STATCRIME / HUE — 2026</span><span>A fictional investigation. Statistical evidence is not proof of guilt.</span><span>INDEX 001—005</span></footer></div>';clockTick()}
 function path(){const p=location.pathname.split('/').filter(Boolean);return {view:p[0]||'home',code:(p[1]||'').toUpperCase()}}
 async function api(action,fields={}){
@@ -150,13 +149,13 @@ function officialIntervalSVG(item){
  return '<div class="official-graph"><div class="eyebrow">95% CONFIDENCE INTERVAL / '+esc(item.symbol)+'</div><svg role="img" aria-label="'+esc(item.title)+': lower bound '+fmt(lo)+', estimate '+fmt(estimate)+', upper bound '+fmt(hi)+'" viewBox="0 0 600 145" preserveAspectRatio="xMidYMid meet" width="100%">'+
  '<line x1="30" x2="570" y1="104" y2="104" stroke="#978f80" stroke-width="1"/>'+
  ticks.map(v=>'<line x1="'+x(v)+'" x2="'+x(v)+'" y1="101" y2="111" stroke="#b0a899"/><text x="'+x(v)+'" y="127" fill="#55524b" font-size="11" font-family="monospace" text-anchor="middle">'+(Number(v).toFixed(item.symbol==='p'?2:1))+'</text>').join('')+
- '<line x1="'+xl+'" x2="'+xh+'" y1="63" y2="63" stroke="#3157c6" stroke-width="8" stroke-linecap="round"/>'+
- '<line x1="'+xl+'" x2="'+xl+'" y1="49" y2="77" stroke="#173cae" stroke-width="4"/>'+
- '<line x1="'+xh+'" x2="'+xh+'" y1="49" y2="77" stroke="#173cae" stroke-width="4"/>'+
- '<circle cx="'+xm+'" cy="63" r="8" fill="#d73a40" stroke="#fff" stroke-width="2"/>'+
- '<text x="'+xl+'" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#173cae">'+fmt(lo)+'</text>'+
- '<text x="'+xh+'" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#173cae">'+fmt(hi)+'</text>'+
- '<text x="'+xm+'" y="90" text-anchor="middle" font-size="11" fill="#9b3435">estimate '+fmt(estimate)+'</text></svg>'+
+ '<line x1="'+xl+'" x2="'+xh+'" y1="63" y2="63" stroke="#934850" stroke-width="8" stroke-linecap="round"/>'+
+ '<line x1="'+xl+'" x2="'+xl+'" y1="49" y2="77" stroke="#7c3440" stroke-width="4"/>'+
+ '<line x1="'+xh+'" x2="'+xh+'" y1="49" y2="77" stroke="#7c3440" stroke-width="4"/>'+
+ '<circle cx="'+xm+'" cy="63" r="8" fill="#b87b57" stroke="#fff" stroke-width="2"/>'+
+ '<text x="'+xl+'" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#7c3440">'+fmt(lo)+'</text>'+
+ '<text x="'+xh+'" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#7c3440">'+fmt(hi)+'</text>'+
+ '<text x="'+xm+'" y="90" text-anchor="middle" font-size="11" fill="#8f493e">estimate '+fmt(estimate)+'</text></svg>'+
  '<div class="official-graph-caption"><span>LOWER LIMIT <b>'+fmt(lo)+'</b></span><span>ESTIMATE <b>'+fmt(estimate)+'</b></span><span>UPPER LIMIT <b>'+fmt(hi)+'</b></span></div></div>';
 }
 function officialResultsHTML(report,{compact=false}={}){
