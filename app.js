@@ -291,7 +291,7 @@ window.submitOfficial=async(id,kind)=>{
   const response=await api('answer',{code:roomCode,token:studentToken,qid:id,value:JSON.stringify(answer)});
   if(!response.submitted){const box=document.querySelector('#assignment-feedback');if(box)box.innerHTML='<div class="guided-feedback"><b>NOT QUITE — TRY AGAIN</b><p>'+esc(response.feedback||'Recheck your equation.')+'</p><small>'+Number(response.triesLeft||0)+' attempt(s) remaining</small></div>';return}
   await sync(true);
-  const el=document.querySelector('.sc-unlock-inline');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+  const el=document.querySelector('.sc-unlock-inline');if(el)el.scrollIntoView({behavior:'auto',block:'start'});
  }catch(e){error(e)}
 };
 
