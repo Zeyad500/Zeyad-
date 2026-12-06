@@ -988,3 +988,164 @@ button.outline:hover:not(:disabled),.home-page .museum-secondary-action:hover{
 }
 .student-page .sc-task-card .minute-warning.show .warning-icon,
 .sc-live-file .minute-warning.show .warning-icon{border-color:#86303a!important}
+
+/* StatCrime minimal experience — one action per screen, all content retained. */
+/* Home: remove repeated thumbnails; complete suspect/file catalog remains in Explore the case. */
+.home-page .museum-poster{
+ grid-template-rows:auto auto auto!important;
+ row-gap:16px!important;
+ min-height:0!important;
+}
+.home-page .museum-poster .museum-floating-art,
+.home-page .museum-poster .museum-exhibition-banner{display:none!important}
+.home-page .museum-art-focus{
+ grid-column:2!important;grid-row:1 / 4!important;
+ min-height:250px!important;max-height:375px!important;
+}
+.home-page .museum-poster-headline{grid-column:1!important;grid-row:1!important}
+.home-page .museum-poster-byline{grid-column:1!important;grid-row:2!important}
+.home-page .museum-poster-ctas{grid-column:1!important;grid-row:3!important}
+.home-page .archive-access-grid.sc-home-actions{margin:15px 0 0!important;padding:0!important;scroll-margin-top:20px}
+.home-page .sc-home-case{
+ background:#fff!important;color:#161618!important;border:1px solid var(--zo-line)!important;
+ border-radius:20px!important;overflow:hidden!important;margin:16px 0 22px!important
+}
+.home-page .sc-home-case>summary{
+ display:flex;justify-content:space-between;align-items:center;cursor:pointer;
+ list-style:none;padding:19px 22px;gap:10px;
+}
+.home-page .sc-home-case>summary::-webkit-details-marker{display:none}
+.home-page .sc-home-case>summary>span{display:flex;flex-direction:column;gap:5px}
+.home-page .sc-home-case>summary b{font:700 1rem 'Inter',sans-serif;color:#202024}
+.home-page .sc-home-case>summary small{color:#78787d;font:.8rem/1.55 'Inter',sans-serif}
+.home-page .sc-home-case>summary:after{content:"+";font:700 1.4rem 'Inter',sans-serif;color:#750d2b}
+.home-page .sc-home-case[open]>summary{border-bottom:1px solid var(--zo-line)}
+.home-page .sc-home-case[open]>summary:after{content:"−"}
+.home-page .sc-home-case-content{padding:5px 19px 21px}
+.home-page .sc-home-case-content .museum-section{padding:18px 0!important}
+.home-page .sc-home-case-content .archive-person,
+.home-page .sc-home-case-content .case-map-list{background:#fff!important}
+.home-page .archive-access-grid.sc-home-actions .archive-access{
+ border-radius:18px!important;padding:20px!important
+}
+.home-page .archive-access-grid.sc-home-actions .archive-access h3{font-size:1.25rem!important}
+.home-page .archive-access-grid.sc-home-actions .archive-access p{font-size:.82rem!important;line-height:1.5!important}
+.home-page .archive-access-grid.sc-home-actions button{min-height:47px!important}
+/* Student: only question, given/formula, response and one optional help panel. */
+.student-page .sc-easy-flow{gap:11px!important;padding-top:6px!important}
+.student-page .sc-easy-task{padding:clamp(15px,3.5vw,22px)!important}
+.student-page .sc-easy-task .sc-task-heading{margin-bottom:13px!important}
+.student-page .sc-easy-task h1{margin:0 0 8px!important}
+.student-page .sc-easy-task .sc-task-question{margin-bottom:12px!important}
+.student-page .sc-easy-hints{
+ display:grid;gap:7px;margin:0 0 14px;padding:0;
+}
+.student-page .sc-easy-hints p{
+ display:flex;align-items:baseline;gap:8px;
+ padding:9px 11px;margin:0!important;
+ border:1px solid #ebeaec;background:#f9f9fa;border-radius:11px;
+ color:#46464c!important;font:400 .8rem/1.48 'Inter',sans-serif!important;
+ min-width:0;overflow-wrap:anywhere;
+}
+.student-page .sc-easy-hints b{flex:0 0 58px;color:#750d2b!important;font-size:.73rem;font-weight:700}
+.student-page .sc-easy-task .sc-task-answer{padding-top:12px!important}
+.student-page .sc-easy-task .sc-task-answer .answer-area>.eyebrow{display:none!important}
+.student-page .sc-easy-task .sc-task-answer>h2{display:none!important}
+.student-page .sc-easy-task .sc-task-answer .answer-area p{margin:0 0 11px!important}
+.student-page .sc-easy-task .sc-task-answer .answer-area .answer-submit{
+ margin-top:11px!important;min-height:48px!important;
+}
+.student-page .sc-all-details{
+ background:#fff!important;color:#151515!important;border:1px solid #e5e5e8!important;
+ border-radius:17px!important;overflow:hidden!important;
+}
+.student-page .sc-all-details>summary{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;
+ list-style:none;padding:16px!important;
+}
+.student-page .sc-all-details>summary::-webkit-details-marker{display:none}
+.student-page .sc-all-details>summary>span{display:flex;flex-direction:column;gap:4px}
+.student-page .sc-all-details>summary strong{
+ color:#191919!important;font:700 .95rem 'Inter',sans-serif!important
+}
+.student-page .sc-all-details>summary small{
+ color:#74747a!important;font:400 .74rem/1.5 'Inter',sans-serif!important
+}
+.student-page .sc-all-details>summary:after{
+ content:"+";color:#750d2b;font:700 1.4rem 'Inter',sans-serif;flex:0 0 auto;
+}
+.student-page .sc-all-details[open]>summary{border-bottom:1px solid #e5e5e8}
+.student-page .sc-all-details[open]>summary:after{content:"−"}
+.student-page .sc-all-content{padding:0 17px 20px!important}
+.student-page .sc-all-content>section{
+ padding:18px 0!important;border-bottom:1px solid #e6e6e8!important;
+}
+.student-page .sc-all-content>section:last-child{border:0!important}
+.student-page .sc-all-content>section>h2{
+ font:700 1.05rem/1.4 'Inter',sans-serif!important;
+ color:#202024!important;letter-spacing:-.025em!important;margin:0 0 12px!important;
+}
+.student-page .sc-all-content .sc-help-columns{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important
+}
+.student-page .sc-all-content .sc-help-columns>div{
+ background:#fff!important;border:1px solid #e5e5e7!important;border-radius:12px!important;
+ box-shadow:none!important;min-width:0!important;padding:12px!important
+}
+.student-page .sc-all-content .sc-museum-story{
+ display:grid;grid-template-columns:160px minmax(0,1fr);gap:15px;align-items:start;
+}
+.student-page .sc-all-content .sc-museum-story p{color:#4b4b52!important;line-height:1.6!important;font-size:.83rem!important}
+.student-page .sc-all-content .sc-story-image{min-width:0}
+.student-page .sc-all-content .sc-story-image .evidence-photo{
+ max-width:100%!important;border-radius:12px!important;overflow:hidden!important;
+ transform:none!important;box-shadow:none!important;
+}
+.student-page .sc-all-content .detective-brief{
+ background:#fff!important;color:#191919!important;border:0!important;
+ padding:8px!important;margin:0!important;box-shadow:none!important
+}
+.student-page .sc-all-content .detective-brief strong{color:#171717!important}
+.student-page .sc-all-content .detective-brief p{color:#55555a!important}
+.student-page .sc-all-content .ref-card{
+ background:#f9f9fa!important;border:1px solid #e5e5e8!important;
+ border-radius:12px!important;color:#1b1b1f!important;
+ max-width:100%!important;box-shadow:none!important
+}
+.student-page .sc-all-content .focused-table{overflow:auto;max-width:100%}
+.student-page .sc-all-details summary:focus-visible,.home-page .sc-home-case summary:focus-visible{outline:3px solid #ac8791!important;outline-offset:-3px!important}
+.host-page .sc-host-progress{
+ border:1px solid #e5e5e7;background:#fff;border-radius:14px;
+ margin:8px 0 14px;overflow:hidden;
+}
+.host-page .sc-host-progress>summary{
+ list-style:none;cursor:pointer;padding:9px 15px;
+ color:#73737a;font:600 .72rem 'Inter',sans-serif;
+ display:flex;align-items:center;justify-content:space-between;
+}
+.host-page .sc-host-progress>summary::-webkit-details-marker{display:none}
+.host-page .sc-host-progress>summary:after{content:"+";font-size:1rem;color:#750d2b}
+.host-page .sc-host-progress[open]>summary:after{content:"−"}
+.host-page .sc-host-progress>.stage-nav{
+ padding:10px 12px!important;
+}
+.host-page .sc-host-progress .stage-nav{
+ margin:0!important;border-top:1px solid #e5e5e7!important;
+}
+@media(max-width:650px){
+ .home-page .museum-poster{
+  grid-template-columns:1fr!important;
+  grid-template-rows:auto auto auto auto!important;
+  gap:12px!important;
+ }
+ .home-page .museum-poster-headline{grid-column:1!important;grid-row:1!important}
+ .home-page .museum-art-focus{grid-column:1!important;grid-row:2!important;min-height:185px!important;max-height:230px!important;height:220px!important}
+ .home-page .museum-poster-byline{grid-column:1!important;grid-row:3!important}
+ .home-page .museum-poster-ctas{grid-column:1!important;grid-row:4!important}
+ .home-page .sc-home-case-content{padding:0 13px 15px}
+ .student-page .sc-easy-hints b{flex-basis:50px}
+ .student-page .sc-easy-hints p{font-size:.75rem!important}
+ .student-page .sc-all-content .sc-help-columns{grid-template-columns:1fr!important}
+ .student-page .sc-all-content .sc-museum-story{grid-template-columns:1fr!important}
+ .student-page .sc-all-content .sc-story-image{max-height:230px;overflow:hidden}
+}
