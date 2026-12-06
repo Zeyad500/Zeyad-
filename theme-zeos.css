@@ -1353,3 +1353,5 @@ button.outline:hover:not(:disabled),.home-page .museum-secondary-action:hover{
  .app-shell .sc-clue-complete{padding:10px!important}
  .app-shell .sc-clue-complete .reward-document{flex-wrap:wrap!important}
 }
+/* Keep secondary evidence links in the same burgundy palette. */
+.student-page .sc-easy-task .open-caseboard{display:inline-flex!important;align-items:center;color:#750d2b!important;font:650 .79rem 'Inter',sans-serif!important;text-decoration:underline;text-underline-offset:3px}
