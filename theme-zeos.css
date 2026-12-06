@@ -707,3 +707,44 @@ input:focus,textarea:focus,select:focus{border-color:#757575!important;box-shado
  .app-shell.lab-page .lab-lesson-body{padding:14px 16px!important}
  .app-shell.lab-page .lab-conventions,.app-shell.guide-page .guide-page{padding:18px!important}
 }
+
+/* Burgundy actions and browser-compatible heist hero — 2026-12-06 */
+:root{
+ --zo-brand:#750d2b;
+ --zo-brand-hover:#59091f;
+ --ex-orange:#750d2b;
+}
+.home-page .museum-art-focus{
+ background:#210d15 url('/media/museum.webp') center / cover no-repeat!important;
+}
+button:not(.outline),.archive-action:not(.outline),
+.app-shell:not(.home-page) button:not(.outline),
+.home-page .museum-section .archive-access button,
+.home-page .museum-primary-action,
+.home-page>.museum-masthead .nav-join{
+ background:var(--zo-brand)!important;
+ color:#fff!important;
+ border-color:var(--zo-brand)!important;
+}
+button:not(.outline):hover:not(:disabled),
+.archive-action:not(.outline):hover,
+.home-page .museum-section .archive-access button:hover:not(:disabled),
+.home-page .museum-primary-action:hover,
+.home-page>.museum-masthead .nav-join:hover{
+ background:var(--zo-brand-hover)!important;
+ border-color:var(--zo-brand-hover)!important;
+}
+button.outline,.archive-action.outline,.home-page .museum-secondary-action{
+ background:#fff!important;
+ color:var(--zo-brand)!important;
+ border:1px solid var(--zo-brand)!important;
+}
+button.outline:hover:not(:disabled),.home-page .museum-secondary-action:hover{
+ background:#f9f1f4!important;
+ color:var(--zo-brand-hover)!important;
+}
+.home-page .museum-primary-action:focus-visible,
+.home-page .museum-secondary-action:focus-visible,
+.home-page>.museum-masthead .nav-join:focus-visible{
+ outline:3px solid #ad7887!important;outline-offset:3px!important;
+}

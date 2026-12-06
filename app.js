@@ -134,7 +134,7 @@ function museumPoster(){
  return '<div class="museum-poster" aria-label="The Midnight Heist museum exhibition">'+
   '<div class="museum-poster-note museum-poster-note--left">A STATISTICS<br/>INVESTIGATION<br/>AT THE MUSEUM</div>'+
   '<div class="museum-poster-note museum-poster-note--right">THE<br/>MIDNIGHT<br/>COLLECTION</div>'+
-  '<div class="museum-art-focus">'+gildedArtwork('/media/museum-v7.avif','A broken glass case in the museum containing a stolen diamond','oval')+'</div>'+
+  '<div class="museum-art-focus">'+gildedArtwork('/media/heist-hero.webp','A broken glass case in the museum containing a stolen diamond','oval')+'</div>'+
   '<h1 class="museum-poster-headline"><span>THE</span><span>MIDNIGHT</span><span>HEIST</span></h1>'+
   frame('/media/evidence-3.avif','THE CLOCK','A framed museum security exhibit','museum-floating-art--upper')+
   frame('/media/sarah-v7.avif','SUSPECT 02','Sarah the museum technician','museum-floating-art--left')+
