@@ -1,25 +1,22 @@
 # StatCrime — The Midnight Heist
 
-## New simplified museum theme
+## Museum exhibition interface
 
-Version 25 · 30 November 2026
+The approved exhibition poster reference has been applied across the live StatCrime frontend. Desktop uses a deep oxblood surround, ivory museum poster, oversized vermilion Bodoni typography, gold SVG picture frames, a central broken-glass exhibit, suspect portraits, a Current Exhibition banner and functioning JOIN INVESTIGATION / CREATE SESSION controls.
 
-The complete frontend uses a consistent **charcoal, ivory, burgundy and copper** palette. The museum homepage now shows one clean photograph rather than an overlapping collage. The new warm theme is applied across host controls, projector, student phones, quiz forms, evidence locker, clues, voting and the printable instructor results.
+The student phone experience uses a matching ivory/red/gold Evidence File layout: framed visual evidence, case story, orange statistical question stripe, true Given/Rule values, six-minute clock, working two-bound and hypothesis answer forms, retry hints, and an evidence locker. Host/projector/hints/voting/final report also share this design. The visual reference is a styling guide; the fictional case facts, six compulsory university statistics analyses, grading and final reveal are unchanged.
 
-The deployment is the **live frontend at https://statcrime-museum.vercel.app**, not an independent API. The six required Advanced Statistics and Probability analyses, three confidence-interval graphs, five evidence files, guided hints, evidence unlocks, and live final conviction remain unchanged.
+## Important: runtime architecture
 
-## Live classroom sequence
+**Vercel hosts the static frontend only.** API, event sync, image media, database, grading, private answer keys, and live multiplayer rooms remain hosted on Hatchable at https://statcrime-the.hatchable.site. The `vercel.json` rewrites connect both sites; do not shut down Hatchable.
 
-1. Host creates a room; classmates join with QR or code.
-2. Host starts the investigation. For each task, students read the case, a simple explanation, formula, givens and reference table if needed.
-3. Students have up to six minutes and three attempts; correct solutions unlock a physical evidence document, while three incorrect attempts still reveal the clue without awarding a correct score.
-4. The class interprets the new clue and advances through six questions across five evidence files.
-5. Everyone votes; then the host publishes percentages and reveals the culprit with six worked results and three interval charts.
+## Files
 
-## Architecture and source
+- `app.js` — StatCrime frontend and new responsive museum templates
+- `theme-exhibition.css` — final visual system overriding legacy styles without deleting them
+- `ornate-rect.svg`, `ornate-oval.svg` — bundled original vector frame art
+- `index.html` — loads styles and application
+- `theme-simple.css`, `style.css`, `assignment.js`, `beginner.js` — kept for existing game content and fallback styling
+- `vercel.json` — static routes and API/media proxy
 
-This branch contains only **static public frontend files**: `index.html`, `app.js`, `style.css`, `theme-simple.css`, `assignment.js` and `beginner.js`. The Vercel config forwards API, events and imagery to https://statcrime-the.hatchable.site. Host keys, server-side correct answers, participant data and the database remain on Hatchable. **Keep Hatchable running**.
-
-`theme-simple.css` is an additive design layer; previous markup and stylesheet are retained for rollback. The `statcrime-live` branch is isolated from `main`.
-
-The project is fictional, and statistical evidence does not by itself prove guilt.
+GitHub branch `statcrime-live` is isolated from `main`.

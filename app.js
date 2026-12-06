@@ -92,7 +92,7 @@ function suspects(mini=false){return '<div class="suspects '+(mini?'suspects-min
 
 function heroPicture(){return archivalCollage('home')}
 
-function header(showNav=true){return '<a class="skip-link" href="#main-content">Skip to content</a><header class="masthead"><a href="/" class="brand" aria-label="StatCrime home"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-copy"><strong>StatCrime</strong><small>The Midnight Heist</small></span></a><nav class="masthead-primary" aria-label="Main navigation"><a href="/">Home</a><a href="/#investigation-map">Case files</a><a href="/lab">Study guide</a><a href="/guide">About</a></nav><a class="nav-join" href="/#joinarea">Join investigation</a></header>'}
+function header(showNav=true){return '<a class="skip-link" href="#main-content">Skip to content</a><header class="masthead museum-masthead"><a class="museum-menu-plus" href="/#investigation-map" aria-label="Explore the five case files">+</a><a href="/" class="brand museum-brand" aria-label="StatCrime homepage">StatCrime</a><nav class="masthead-primary" aria-label="Main navigation"><a href="/#investigation-map">Case files</a><a href="/lab">Study guide</a><a href="/guide">About</a></nav><a class="nav-join" href="/#joinarea">JOIN CASE <span aria-hidden="true">↗</span></a></header>'}
 function renderShell(content,cls=''){root.innerHTML='<div class="app-shell '+cls+'">'+header(true)+'<main id="main-content">'+content+'</main><footer class="archive-footer"><span>STATCRIME / HUE — 2026</span><span>A fictional investigation. Statistical evidence is not proof of guilt.</span><span>INDEX 001—005</span></footer></div>';clockTick()}
 function path(){const p=location.pathname.split('/').filter(Boolean);return {view:p[0]||'home',code:(p[1]||'').toUpperCase()}}
 async function api(action,fields={}){
@@ -125,12 +125,32 @@ function attendancePanel(s){
  return '<details class="host-attendance"><summary>INVESTIGATOR STATUS · '+answered.length+' answered · '+pending.length+' waiting</summary><div class="attendance-groups"><div><h3>Answered ('+answered.length+')</h3>'+ (answered.length?answered.map(p=>'<span class="attendance-name completed">'+esc(p.name)+' <small class="attendance-tag">#'+esc(p.tag||'')+'</small></span>').join(''):'<p>No submissions yet.</p>')+'</div><div><h3>Still to answer ('+pending.length+')</h3>'+(pending.length?pending.map(p=>'<span class="attendance-name pending">'+esc(p.name)+' <small class="attendance-tag">#'+esc(p.tag||'')+'</small></span>').join(''):'<p>Everyone has answered.</p>')+'</div></div></details>';
 }
 
-function intro(){return '<section class="archive-intro"><div class="archive-breadcrumb">MUSEUM / SECURITY / INVESTIGATION / NO. 001</div><div class="archive-headrow"><div><span class="eyebrow">CASE STUDY · LIVE STATISTICS</span><h1>The Midnight <em>Heist</em></h1></div><div class="archive-date">ARCHIVE ENTRY<br>28 / NOV / 2026<br>STATUS: UNSOLVED</div></div><div class="archive-description"><p>At 12:20 AM, a rare diamond disappears from its museum display. Only three people had access. The first report is incomplete, and the clock cannot be trusted.</p><p>Become a detective. First learn the idea in plain words, then solve the calculation. Each completed file unlocks a real case document for your evidence locker. Collect the clues before you convict anyone.</p></div>'+archivalCollage('home')+'</section>'+
- '<section class="archive-suspects-section" id="suspects"><div class="archive-section-heading"><div><span class="eyebrow">ARCHIVE / PERSONNEL</span><h2>Persons of interest</h2></div><span>THREE NAMES / ONE EVENT / NO ASSUMPTIONS</span></div>'+suspects()+'</section>'+
- '<section class="archive-timeline" id="investigation-map"><div class="archive-section-heading"><div><span class="eyebrow">DOCUMENT INDEX</span><h2>Five evidence files</h2></div><span>OPENED SEQUENTIALLY DURING THE SESSION</span></div><div class="case-map-list">'+OFFICIAL_TITLES.map((n,i)=>'<div class="archive-index-row"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+esc(n)+'</span><small>EXHIBIT '+String(i+1).padStart(2,'0')+'</small></div>').join('')+'</div></section>'+
- '<div class="archive-access-grid"><section id="joinarea" class="archive-access archive-access--student"><span class="eyebrow">ACCESS 01 / INVESTIGATOR</span><h3>Enter the case.</h3><p>Type the code your host displays. Your responses remain private until the final review.</p><label for="room-input">SESSION CODE</label><input id="room-input" maxlength="6" autocomplete="off" placeholder="ABC123"/><button onclick="joinRoomFromHome()" class="archive-action">JOIN INVESTIGATION <span>↗</span></button></section>'+
- '<section id="createarea" class="archive-access archive-access--host"><span class="eyebrow">ACCESS 02 / SESSION HOST</span><h3>Open the archive.</h3><p>Lead five evidence files covering the instructor’s six compulsory analyses, with six minutes per question and a final reveal.</p><label for="mode-input">INVESTIGATION MODE</label><select id="mode-input"><option value="assignment">Official project · 6 required tasks</option><option value="presentation">Original practice · 15 questions</option><option value="comprehensive">Full practice bank · 30 questions</option></select><button onclick="createRoom()" class="archive-action archive-action--yellow">CREATE SESSION <span>↗</span></button></section></div><div id="error" role="status"></div>'
+
+function gildedArtwork(src,alt,kind='rect',extra=''){
+ return '<span class="gilt-art gilt-art--'+kind+' '+extra+'"><img class="gilt-subject" src="'+src+'" alt="'+esc(alt)+'" loading="lazy"/><img class="gilt-ornament" src="/ornate-'+(kind==='oval'?'oval':'rect')+'.svg" alt="" aria-hidden="true" loading="lazy"/></span>';
 }
+function museumPoster(){
+ const frame=(src,label,alt,cls)=>'<div class="museum-floating-art '+cls+'">'+gildedArtwork(src,alt)+'<small>'+esc(label)+'</small></div>';
+ return '<div class="museum-poster" aria-label="The Midnight Heist museum exhibition">'+
+  '<div class="museum-poster-note museum-poster-note--left">A STATISTICS<br/>INVESTIGATION<br/>AT THE MUSEUM</div>'+
+  '<div class="museum-poster-note museum-poster-note--right">THE<br/>MIDNIGHT<br/>COLLECTION</div>'+
+  '<div class="museum-art-focus">'+gildedArtwork('/media/museum-v7.avif','A broken glass case in the museum containing a stolen diamond','oval')+'</div>'+
+  '<h1 class="museum-poster-headline"><span>THE</span><span>MIDNIGHT</span><span>HEIST</span></h1>'+
+  frame('/media/evidence-3.avif','THE CLOCK','A framed museum security exhibit','museum-floating-art--upper')+
+  frame('/media/sarah-v7.avif','SUSPECT 02','Sarah the museum technician','museum-floating-art--left')+
+  frame('/media/daniel-v7.avif','SUSPECT 03','Daniel the curator','museum-floating-art--right')+
+  frame('/media/evidence-5.avif','EVIDENCE / 05','A framed crime evidence document','museum-floating-art--lower')+
+  '<div class="museum-poster-byline"><span>A LIVE CLASSROOM INVESTIGATION</span><p>A priceless diamond has vanished. Solve the statistics, recover the evidence, and decide who took it.</p></div>'+
+  '<div class="museum-poster-ctas"><a class="museum-primary-action" href="#joinarea">JOIN INVESTIGATION <span>↗</span></a><a class="museum-secondary-action" href="#createarea">CREATE SESSION <span>↗</span></a></div>'+
+  '<a class="museum-exhibition-banner" href="#investigation-map"><span class="museum-banner-art">'+gildedArtwork('/media/evidence-1.avif','Museum evidence file one')+'</span><span><i>CURRENT EXHIBITION</i><strong>The Evidence Collection</strong><small>Explore five sealed files and six statistical challenges</small></span><b aria-hidden="true">↗</b></a>'+
+ '</div>';
+}
+
+function intro(){return '<section class="museum-exhibition" id="case-home">'+museumPoster()+'</section>'+
+ '<section class="archive-suspects-section museum-section" id="suspects"><div class="archive-section-heading"><div><span class="eyebrow">THE PERSONS OF INTEREST / 01—03</span><h2>The suspects</h2></div><span>THREE STORIES. ONE MISSING DIAMOND.</span></div>'+suspects()+'</section>'+
+ '<section class="archive-timeline museum-section" id="investigation-map"><div class="archive-section-heading"><div><span class="eyebrow">THE INVESTIGATION</span><h2>Five sealed files</h2></div><span>UNLOCK CLUES BY SOLVING THE STATISTICS</span></div><div class="case-map-list">'+OFFICIAL_TITLES.map((n,i)=>'<div class="archive-index-row"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+esc(n)+'</span><small>FILE '+String(i+1).padStart(2,'0')+'</small></div>').join('')+'</div></section>'+
+ '<div class="archive-access-grid museum-section"><section id="joinarea" class="archive-access archive-access--student"><span class="eyebrow">INVESTIGATOR ACCESS / 01</span><h3>Enter the investigation.</h3><p>Use the six-character code from your presenter. Every solved question unlocks a new museum record.</p><label for="room-input">YOUR ROOM CODE</label><input id="room-input" maxlength="6" autocomplete="off" placeholder="ABC123"/><button onclick="joinRoomFromHome()" class="archive-action">JOIN THE CASE <span>↗</span></button></section>'+
+ '<section id="createarea" class="archive-access archive-access--host"><span class="eyebrow">PRESENTER ACCESS / 02</span><h3>Open the exhibition.</h3><p>Start a live investigation for the class, with timed questions, physical clues, and a final suspect vote.</p><label for="mode-input">SELECT THE GAME MODE</label><select id="mode-input"><option value="assignment">Official project · 6 required tasks</option><option value="presentation">Original practice · 15 questions</option><option value="comprehensive">Full practice bank · 30 questions</option></select><button onclick="createRoom()" class="archive-action archive-action--yellow">CREATE SESSION <span>↗</span></button></section></div><div id="error" role="status"></div>'}
 
 window.joinRoomFromHome=()=>{const c=document.querySelector('#room-input').value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c))return error('Enter a six-character room code.');location.href='/join/'+c};
 window.createRoom=async()=>{try{const r=await api('create',{mode:document.querySelector('#mode-input').value});save('sc_host_'+r.code,r.hostToken);location.href='/host/'+r.code}catch(e){error(e)}};
@@ -258,6 +278,24 @@ window.submitOfficial=async(id,kind)=>{
  }catch(e){error(e)}
 };
 
+
+function studentMuseumFile(s,q,photo,ref,answer){
+ const l=s.level,number=String(l).padStart(2,'0');
+ const brief=s.mode==='assignment'?beginnerBrief(q):'';
+ const record=esc(s.levels?.[l-1]?.[1]||'The museum has opened this sealed evidence file for analysis.');
+ return '<section class="mobile-evidence museum-mobile-case">'+
+ '<div class="museum-student-progress"><span>THE MIDNIGHT HEIST / CASE 001</span><span>INVESTIGATION '+number+' / 05</span></div>'+
+ '<div class="museum-mobile-heading"><h1><span>EVIDENCE</span><span>FILE '+number+'</span></h1><div class="museum-mobile-heading-side">MUSEUM<br/>INVESTIGATION<br/>SERIES</div></div>'+
+ '<div class="museum-mobile-visual"><div class="museum-mobile-art">'+gildedArtwork('/media/evidence-'+l+'.avif','Photographic evidence for museum case file '+number)+'</div><div class="museum-mobile-case-text"><p>'+record+'</p><span>EXHIBIT '+number+' / '+esc(caseName(s,l))+'</span></div></div>'+
+ '<div class="museum-question-ribbon"><div class="museum-question-label">Statistical<br/>Question</div><div class="museum-question-text"><strong>'+esc(q[2])+'</strong><p>'+esc(q[3])+'</p></div></div>'+
+ '<div class="museum-method-row"><section class="museum-method-card"><h2>Given</h2>'+givens(q)+'</section><section class="museum-method-card"><h2>Rule</h2>'+rulePanel(q)+'</section></div>'+
+ '<div class="museum-answer-row"><div class="museum-timer-panel">'+timer(s)+'</div><div class="museum-answer-panel">'+answer+'</div></div>'+
+ warning()+
+ '<details class="museum-study-help"><summary>Need help? Open the simple three-step explanation</summary>'+brief+'</details>'+
+ '<details class="museum-record-extra"><summary>Investigation goal & supporting reference table</summary><p>'+esc(caseGoal(s,l))+'</p>'+ref+'</details>'+
+ '</section>';
+}
+
 function activeEvidence(s,mode){
  const q=currentQuestion(s);if(!q)return '<div class="archive-alert">This evidence file is not available yet.</div>';
  const l=s.level,photo=evidencePicture(l),ref=statTable(q)||'<div class="ref-card no-lookup"><span class="eyebrow">REFERENCE SHELF</span><p>This question needs no lookup table. Use the rule and values on your evidence sheet.</p></div>';
@@ -270,7 +308,7 @@ function activeEvidence(s,mode){
  if(mode==='host')return '<section class="evidence-screen archive-evidence-screen host-evidence">'+header+(s.mode==='assignment'?beginnerBrief(q,true):'')+hero+question+worksheet+'<div class="stats-bottom">'+counters(s)+warning()+'</div></section>';
  const done=Object.prototype.hasOwnProperty.call(s.me?.answers||{},q[0]),timedOut=Number(s.timeRemaining)<=0;
  const answer=s.mode==='assignment'?officialAnswerBox(q,s):'<div class="answer-area archive-answer-form">'+(q[7]?'<fieldset class="choice-fieldset"><legend>YOUR ANSWER / QUESTION '+q[0]+'</legend><div class="option-stack">'+q[7].map((opt,i)=>'<label><input type="radio" name="choice" value="'+i+'" '+(done?'disabled':'')+' '+(String(s.me?.answers?.[q[0]])===String(i)?'checked':'')+'/> '+esc(opt)+'</label>').join('')+'</div></fieldset>':'<label for="answer-field">YOUR ANSWER / QUESTION '+q[0]+'</label><input id="answer-field" inputmode="decimal" autocomplete="off" placeholder="Enter your calculated result" value="'+esc(s.me?.answers?.[q[0]]||'')+'" '+(done||timedOut||s.paused?'disabled':'')+'/>')+(done?'<div class="success-msg">Recorded in the case file. The answer key remains sealed until the reveal.</div>':'<button class="answer-submit archive-action archive-action--yellow" onclick="submitAnswer(&quot;'+q[0]+'&quot;,'+(q[7]?'true':'false')+')" '+(timedOut||s.paused?'disabled':'')+'>SUBMIT TO ARCHIVE <span>↗</span></button>')+'<span class="quiet">'+(timedOut?'The six-minute window is closed.':s.paused?'The host has paused the timer.':'One submission per question. Your answer is private.')+'</span></div>';
- return '<section class="mobile-evidence archive-mobile-evidence">'+header+(s.mode==='assignment'?beginnerBrief(q):'')+'<div class="archive-student-evidence">'+photo+story+'</div>'+question+'<div class="education-mobile">'+givens(q)+rulePanel(q)+ref+'</div>'+warning()+answer+'</section>';
+ return studentMuseumFile(s,q,photo,ref,answer);
 }
 
 window.submitAnswer=async(qid,isChoice)=>{try{let val=isChoice?document.querySelector('input[name="choice"]:checked')?.value:document.querySelector('#answer-field')?.value;if(val==null||String(val).trim()==='')throw Error('Enter or select an answer before submitting.');await api('answer',{code:roomCode,token:studentToken,qid,value:String(val)});await sync(true)}catch(e){error(e)}};
