@@ -226,7 +226,7 @@ function evidenceFacsimile(clue){
 
 function evidenceArtifact(clue,mini=false){
  if(!clue)return '';
- return '<article class="evidence-reward '+(mini?'evidence-reward--mini':'')+'"><div class="reward-head"><span>STATCRIME / ARCHIVE ACCESS</span><span class="reward-file-id">FILE '+esc(clue.id)+'</span></div><div class="reward-stamp">'+esc(clue.tag)+'</div><div class="reward-document"><div><span class="eyebrow">RETRIEVED DOCUMENT · '+esc(clue.type)+'</span><h3>'+esc(clue.title)+'</h3></div><div class="reward-time">'+esc(clue.stamp)+'</div></div>'+evidenceFacsimile(clue)+'<p class="reward-copy">'+esc(clue.body)+'</p><div class="reward-reason"><b>WHAT DOES THIS CHANGE?</b><p>'+esc(clue.connection)+'</p></div></article>';
+ return '<article class="evidence-reward '+(mini?'evidence-reward--mini':'')+'"><div class="reward-head"><span>STATCRIME / ARCHIVE ACCESS</span><span class="reward-file-id">FILE '+esc(clue.id)+'</span></div><div class="reward-stamp">'+esc(clue.tag)+'</div><div class="reward-document"><div><span class="eyebrow">RETRIEVED DOCUMENT · '+esc(clue.type)+'</span><h3>'+esc(clue.title)+'</h3></div><div class="reward-time">'+esc(clue.stamp)+'</div></div>'+evidenceFacsimile(clue)+'<p class="reward-copy">'+esc(clue.body)+'</p><div class="reward-reason"><b>EVIDENCE NOTE</b><p>'+esc(clue.connection)+'</p></div></article>';
 }
 function uniqueClues(s){
  const entries=[...(Array.isArray(s.caseBoard)?s.caseBoard:[]),...(Array.isArray(s.me?.unlockedEvidence)?s.me.unlockedEvidence:[])];
@@ -242,7 +242,7 @@ function evidenceLocker(s){
 function currentEvidenceReveal(s){
  const items=Array.isArray(s.currentEvidence)?s.currentEvidence:[];
  if(s.mode!=='assignment'||!items.length)return '';
- return '<section class="new-evidence-stage"><div class="new-evidence-heading"><span class="eyebrow">FILE CONTENTS UNSEALED / AVAILABLE TO EVERYONE</span><h2>The recovered records</h2><p>These physical clues were unlocked by completing this file. Review them before moving on.</p></div><div class="new-evidence-grid">'+items.map(x=>evidenceArtifact(x)).join('')+'</div></section>';
+ return '<section class="new-evidence-stage"><div class="new-evidence-heading"><span class="eyebrow">FILE CONTENTS UNSEALED / AVAILABLE TO EVERYONE</span><h2>Evidence unlocked.</h2><p>The recovered records are ready to inspect.</p></div><div class="new-evidence-grid">'+items.map(x=>evidenceArtifact(x)).join('')+'</div></section>';
 }
 
 function officialAnswerBox(q,s){
@@ -319,7 +319,8 @@ function unlockedEvidencePanel(s,mode){
  const content=official?currentEvidenceReveal(s):
   '<div class="archive-practice-unlock"><div class="archive-practice-unlock-photo">'+evidencePicture(s.level)+'</div><div><span class="eyebrow">REVIEWED FILE / '+file+'</span><h2>'+esc(caseName(s,s.level))+'</h2><p>The questions in this file are complete. Review the case record before continuing.</p></div></div>';
  const waiting=mode==='student'?'<p class="archive-unlock-wait">The recovered evidence is saved in your case record. The presenter will open the next file.</p>':'';
- return '<section class="archive-unlock-scene"><div class="archive-breadcrumb">CASE 001 / FILE '+file+' / EVIDENCE RECOVERED</div><div class="archive-unlock-intro"><span class="eyebrow">INVESTIGATION FILE '+file+' COMPLETE</span><h1>Evidence unlocked.</h1><p>Review the recovered clue below. No extra question is required.</p></div>'+content+waiting+'</section>';
+ const intro=official?'':'<div class="archive-unlock-intro"><span class="eyebrow">INVESTIGATION FILE '+file+' COMPLETE</span><h1>Evidence unlocked.</h1><p>Review the case record below.</p></div>';
+ return '<section class="archive-unlock-scene"><div class="archive-breadcrumb">CASE 001 / FILE '+file+' / EVIDENCE RECOVERED</div>'+intro+content+waiting+'</section>';
 }
 
 function studentJoin(){return '<section class="archive-join"><div><div class="archive-breadcrumb">CASE 001 / INVESTIGATOR ACCESS / '+esc(roomCode)+'</div><span class="eyebrow">CONFIDENTIAL / STUDENT ENTRY</span><h1>Enter the <em>archive.</em></h1><p>Read each evidence file, submit your statistical analysis, and make one final accusation. Your answer is recorded under a private investigator ID.</p><div class="join-form archive-join-form"><div class="archive-form-stamp">INTAKE<br>FORM</div><label for="nickname">YOUR DETECTIVE NAME</label><input id="nickname" maxlength="26" autocomplete="nickname" placeholder="Enter your nickname"/><button class="archive-action archive-action--yellow" onclick="joinStudent()">ENTER INVESTIGATION ↗</button><div id="error" role="status"></div></div></div>'+archivalCollage('join')+'</section>'}
