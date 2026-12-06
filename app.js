@@ -111,7 +111,7 @@ function error(e){const div=document.querySelector('#error');if(div)div.innerHTM
 function connectionStatus(disconnected){let existing=document.getElementById('connection-warning');if(disconnected&&!existing){const banner=document.createElement('div');banner.id='connection-warning';banner.setAttribute('role','status');banner.textContent='Connection interrupted — attempting to reconnect. Your submitted answers remain saved.';root.prepend(banner)}else if(!disconnected&&existing){existing.remove()}}
 function modalMessage(s){return '<div class="message-note">'+esc(s)+'</div>'}
 function currentQuestion(s){return s.questions.find(q=>q[0]===s.activeQuestionId)||null}
-function labelStage(s){return 'FILE '+String(s.level).padStart(2,'0')+' / '+(s.phase==='hint'?'INVESTIGATIVE HINT':'QUESTION '+(s.questionIndex+1)+' OF '+s.questionsInLevel)}
+function labelStage(s){return 'FILE '+String(s.level).padStart(2,'0')+' / '+(['evidence','hint'].includes(s.phase)?'EVIDENCE UNLOCKED':'QUESTION '+(s.questionIndex+1)+' OF '+s.questionsInLevel)}
 function timer(s){const val=Math.max(0,Math.round(Number(s.timeRemaining||0)));return '<div class="clock-box"><small>'+(s.paused?'TIMER PAUSED':'TIME REMAINING')+'</small><strong class="clock-value" data-deadline="'+esc(s.levelDeadline||'')+'" data-paused="'+String(s.paused)+'" data-remaining="'+val+'">'+String(Math.floor(val/60)).padStart(2,'0')+':'+String(val%60).padStart(2,'0')+'</strong></div>'}
 function warning(){return '<div class="minute-warning" data-warning><span class="warning-icon">!</span><div><strong>LAST 1 MINUTE</strong><span>Start typing your final answer.</span></div></div>'}
 function clockTick(){document.querySelectorAll('.clock-value').forEach(n=>{const d=n.dataset.deadline,remain=n.dataset.paused==='true'||!d?Number(n.dataset.remaining):Math.max(0,Math.ceil((new Date(d).getTime()-(serverClockEpochMs?serverClockEpochMs+(performance.now()-serverClockPerformanceAt):Date.now()+serverClockOffsetMs))/1000));n.textContent=String(Math.floor(remain/60)).padStart(2,'0')+':'+String(remain%60).padStart(2,'0');n.closest('.clock-box')?.classList.toggle('urgent',remain<=60);document.querySelectorAll('[data-warning]').forEach(x=>x.classList.toggle('show',remain>0&&remain<=60));if(remain===0)document.querySelectorAll('.answer-submit').forEach(b=>b.disabled=true)})}
@@ -242,7 +242,7 @@ function evidenceLocker(s){
 function currentEvidenceReveal(s){
  const items=Array.isArray(s.currentEvidence)?s.currentEvidence:[];
  if(s.mode!=='assignment'||!items.length)return '';
- return '<section class="new-evidence-stage"><div class="new-evidence-heading"><span class="eyebrow">SEALED FILE RELEASED / EVERYONE CAN NOW INSPECT IT</span><h2>New evidence recovered.</h2><p>The statistics pointed us toward this physical record. Now use the record to make sense of the suspects.</p></div><div class="new-evidence-grid">'+items.map(x=>evidenceArtifact(x)).join('')+'</div></section>';
+ return '<section class="new-evidence-stage"><div class="new-evidence-heading"><span class="eyebrow">FILE CONTENTS UNSEALED / AVAILABLE TO EVERYONE</span><h2>The recovered records</h2><p>These physical clues were unlocked by completing this file. Review them before moving on.</p></div><div class="new-evidence-grid">'+items.map(x=>evidenceArtifact(x)).join('')+'</div></section>';
 }
 
 function officialAnswerBox(q,s){
@@ -313,18 +313,14 @@ function activeEvidence(s,mode){
 
 window.submitAnswer=async(qid,isChoice)=>{try{let val=isChoice?document.querySelector('input[name="choice"]:checked')?.value:document.querySelector('#answer-field')?.value;if(val==null||String(val).trim()==='')throw Error('Enter or select an answer before submitting.');await api('answer',{code:roomCode,token:studentToken,qid,value:String(val)});await sync(true)}catch(e){error(e)}};
 
-function hintPanel(s,mode){
- const h=s.hints?.find(x=>x.level===s.level);if(!h)return '<div class="archive-alert">This interpretation card is sealed.</div>';
- const timedOut=Number(s.timeRemaining)<=0;
- const header='<div class="archive-breadcrumb">CASE 001 / EVIDENCE '+String(s.level).padStart(2,'0')+' / INTERPRETATION</div>';
- const prompt='<div class="hint-copy"><span class="eyebrow">CONNECT THE DOTS / FILE '+String(s.level).padStart(2,'0')+'</span><h1>'+esc(h.title)+'</h1><p>'+esc(h.question)+'</p><div class="hint-timer-row">'+timer(s)+warning()+'</div></div>';
- let answer='';
- if(mode==='student'){const done=Object.prototype.hasOwnProperty.call(s.me?.answers||{},'H'+s.level);
- answer=done?'<div class="success-msg">Your interpretation has been filed. Wait for the host.</div>':'<fieldset class="hint-options"><legend>YOUR INTERPRETATION</legend>'+h.options.map((o,i)=>'<label><input type="radio" name="hint-answer" value="'+i+'" '+(timedOut||s.paused?'disabled':'')+'/> '+esc(o)+'</label>').join('')+'</fieldset><button class="answer-submit archive-action archive-action--yellow" onclick="submitHint()" '+(timedOut||s.paused?'disabled':'')+'>FILE INTERPRETATION ↗</button>'}
- return '<section class="hint-scene archive-hint-scene">'+header+'<div class="archive-hint-photo">'+evidencePicture(s.level)+'</div>'+prompt+(mode==='student'?'<div class="archive-hint-answer">'+answer+'</div>':'<div class="archive-hint-progress">'+counters(s)+'</div>')+currentEvidenceReveal(s)+'</section>'
+function unlockedEvidencePanel(s,mode){
+ const file=String(s.level).padStart(2,'0');
+ const official=s.mode==='assignment';
+ const content=official?currentEvidenceReveal(s):
+  '<div class="archive-practice-unlock"><div class="archive-practice-unlock-photo">'+evidencePicture(s.level)+'</div><div><span class="eyebrow">REVIEWED FILE / '+file+'</span><h2>'+esc(caseName(s,s.level))+'</h2><p>The questions in this file are complete. Review the case record before continuing.</p></div></div>';
+ const waiting=mode==='student'?'<p class="archive-unlock-wait">The recovered evidence is saved in your case record. The presenter will open the next file.</p>':'';
+ return '<section class="archive-unlock-scene"><div class="archive-breadcrumb">CASE 001 / FILE '+file+' / EVIDENCE RECOVERED</div><div class="archive-unlock-intro"><span class="eyebrow">INVESTIGATION FILE '+file+' COMPLETE</span><h1>Evidence unlocked.</h1><p>Review the recovered clue below. No extra question is required.</p></div>'+content+waiting+'</section>';
 }
-
-window.submitHint=async()=>{try{const v=document.querySelector('input[name="hint-answer"]:checked')?.value;if(v==null)throw Error('Choose one interpretation.');await api('hint',{code:roomCode,token:studentToken,value:v});await sync(true)}catch(e){error(e)}};
 
 function studentJoin(){return '<section class="archive-join"><div><div class="archive-breadcrumb">CASE 001 / INVESTIGATOR ACCESS / '+esc(roomCode)+'</div><span class="eyebrow">CONFIDENTIAL / STUDENT ENTRY</span><h1>Enter the <em>archive.</em></h1><p>Read each evidence file, submit your statistical analysis, and make one final accusation. Your answer is recorded under a private investigator ID.</p><div class="join-form archive-join-form"><div class="archive-form-stamp">INTAKE<br>FORM</div><label for="nickname">YOUR DETECTIVE NAME</label><input id="nickname" maxlength="26" autocomplete="nickname" placeholder="Enter your nickname"/><button class="archive-action archive-action--yellow" onclick="joinStudent()">ENTER INVESTIGATION ↗</button><div id="error" role="status"></div></div></div>'+archivalCollage('join')+'</section>'}
 
@@ -336,8 +332,8 @@ window.submitConviction=async()=>{try{const suspect=document.querySelector('inpu
 
 function hostControls(s){
  let opts=[];
- if(s.phase==='level')opts=[['next',s.questionIndex+1<s.questionsInLevel?'NEXT QUESTION →':'CONNECT THE DOTS →'],[s.paused?'resume':'pause',s.paused?'RESUME CLOCK':'PAUSE CLOCK'],['prev','← PREVIOUS']];
- if(s.phase==='hint')opts=[['next',s.level===5?'OPEN FINAL VOTING →':'NEXT EVIDENCE FILE →'],['prev','← PREVIOUS']];
+ if(s.phase==='level')opts=[['next',s.questionIndex+1<s.questionsInLevel?'NEXT QUESTION →':'SHOW UNLOCKED EVIDENCE →'],[s.paused?'resume':'pause',s.paused?'RESUME CLOCK':'PAUSE CLOCK'],['prev','← PREVIOUS']];
+ if(s.phase==='evidence'||s.phase==='hint')opts=[['next',s.level===5?'OPEN FINAL VOTING →':'NEXT EVIDENCE FILE →'],['prev','← PREVIOUS']];
  if(s.phase==='voting')opts=[['close','CLOSE VOTING']];if(s.phase==='closed')opts=[['results','PUBLISH PERCENTAGES']];if(s.phase==='results')opts=[['reveal','UNSEAL FINAL VERDICT']];
  return '<div class="host-controls archive-host-controls"><div class="archive-host-controls-heading"><span class="eyebrow">ARCHIVE CONTROL / HOST ONLY</span><span>'+s.joined+' CONNECTED · 06:00 PER QUESTION</span></div><div class="archive-host-buttons">'+opts.map(o=>'<button class="'+(o[0]==='prev'?'outline':o[0]==='next'||o[0]==='reveal'?'archive-action--yellow':'')+'" onclick="hostAction(&quot;'+o[0]+'&quot;)">'+esc(o[1])+'</button>').join('')+(s.mode==='assignment'?'<button class="outline" onclick="window.open(&quot;/report/'+roomCode+'&quot;,&quot;_blank&quot;)">INSTRUCTOR RESULTS ↗</button>':'')+'<button class="outline" onclick="window.open(&quot;/present/'+roomCode+'&quot;,&quot;_blank&quot;)">PROJECTOR ↗</button><button class="outline danger" onclick="hostAction(&quot;reset&quot;)">RESET</button></div></div>';
 }
@@ -347,7 +343,7 @@ window.hostAction=async(op)=>{if(hostActionInFlight)return;if(op==='reset'&&!con
 function hostView(s){let body=hostControls(s)+stageNav(s);
  if(s.phase==='lobby')body+=lobby(s,true,false);
  else if(s.phase==='level')body+=activeEvidence(s,'host')+attendancePanel(s);
- else if(s.phase==='hint')body+=hintPanel(s,'host')+attendancePanel(s);
+ else if(s.phase==='evidence'||s.phase==='hint')body+=unlockedEvidencePanel(s,'host');
  else if(s.phase==='voting')body+='<section class="archive-phase"><div class="archive-breadcrumb">FILE 001 / FINAL JURY / BALLOTS OPEN</div><span class="eyebrow">ACCEPTING CONVICTIONS</span><h1>The verdict is <em>open.</em></h1><p>'+s.ballots+' of '+s.joined+' investigators have submitted their final selection. Counts by suspect remain sealed.</p>'+suspects(true)+'</section>';
  else if(s.phase==='closed')body+='<section class="archive-phase"><span class="eyebrow">BALLOT BOX / SEALED</span><h1>Voting <em>closed.</em></h1><p>Publish the class percentages before revealing the person responsible.</p></section>';
  else if(s.phase==='results')body+=voteBars(s);else if(s.phase==='reveal')body+=voteBars(s)+reveal(s);
@@ -358,7 +354,7 @@ function hostView(s){let body=hostControls(s)+stageNav(s);
 function presentView(s){let body='';
  if(s.phase==='lobby')body=lobby(s,false,true);
  else if(s.phase==='level')body=activeEvidence(s,'projection');
- else if(s.phase==='hint')body=stageNav(s)+hintPanel(s,'projection');
+ else if(s.phase==='evidence'||s.phase==='hint')body=stageNav(s)+unlockedEvidencePanel(s,'projection');
  else if(s.phase==='voting')body='<section class="archive-phase archive-phase--projection"><div class="archive-breadcrumb">CASE 001 / FINAL VERDICT / CONVICTION</div><span class="eyebrow">THE CLASS JURY</span><h1>Who stole the <em>diamond?</em></h1>'+suspects(true)+'<div class="archive-ballot-count">'+s.ballots+' <span>/ '+s.joined+' VOTES RECORDED</span></div></section>';
  else if(s.phase==='closed')body='<section class="archive-phase"><span class="eyebrow">BALLOTS SEALED</span><h1>All votes are <em>in.</em></h1><p>Waiting for the host to publish the results.</p></section>';
  else if(s.phase==='results')body=voteBars(s);else if(s.phase==='reveal')body=voteBars(s)+reveal(s);
@@ -370,7 +366,7 @@ function studentView(s){if(!s.me)return renderShell(studentJoin(),'student-page'
  let body='<div class="student-topline"><span class="eyebrow">INVESTIGATOR '+esc(s.me.nickname)+' <small class="student-tag">#'+esc(s.me.tag||'')+'</small></span><span>ROOM '+esc(roomCode)+'</span></div>';
  if(s.phase==='lobby')body+='<section class="archive-waiting"><div><div class="archive-breadcrumb">CASE 001 / ADMISSION / CONFIRMED</div><h1>Your file is <em>open.</em></h1><p>The host has not yet released the first evidence file. Keep this page open; questions will appear automatically.</p><span class="archive-waiting-status">'+s.joined+' INVESTIGATORS CONNECTED</span></div>'+archivalCollage('join')+'</section>';
  else if(s.phase==='level')body+=activeEvidence(s,'student');
- else if(s.phase==='hint')body+=hintPanel(s,'student');
+ else if(s.phase==='evidence'||s.phase==='hint')body+=unlockedEvidencePanel(s,'student');
  else if(s.phase==='voting')body+=conviction(s);
  else if(s.phase==='closed')body+='<section class="archive-phase"><span class="eyebrow">VERDICT / FILED</span><h1>Ballots <em>sealed.</em></h1><p>Wait for the host to publish the class percentages.</p></section>';
  else if(s.phase==='results')body+=voteBars(s)+'<p class="message-note">The culprit is still sealed. Wait for the host to unseal the case.</p>';
@@ -379,7 +375,7 @@ function studentView(s){if(!s.me)return renderShell(studentJoin(),'student-page'
  renderShell(body+'<div id="error" role="status"></div>','student-page');
 }
 
-function guide(){renderShell('<section class="guide-page"><span class="eyebrow">TEACHER GUIDE</span><h1>Run the classroom investigation.</h1><div class="guide-list"><p><b>1. Create a session.</b> Display the join code and QR from your host screen.</p><p><b>2. Start the investigation.</b> Students see one question at a time. Every question has a synchronized six-minute countdown.</p><p><b>3. Show each file.</b> The projector displays the evidence, purpose, rule, givens, focused table and live participation totals.</p><p><b>4. Connect the dots.</b> After the last question in each file, students answer a brief interpretation prompt.</p><p><b>5. Collect convictions.</b> Each student votes once. Only after voting closes do the results appear.</p><p><b>6. Reveal and review.</b> The culprit and step-by-step solutions remain sealed until you click Reveal.</p></div></section>','guide-page')}
+function guide(){renderShell('<section class="guide-page"><span class="eyebrow">TEACHER GUIDE</span><h1>Run the classroom investigation.</h1><div class="guide-list"><p><b>1. Create a session.</b> Display the join code and QR from your host screen.</p><p><b>2. Start the investigation.</b> Students see one question at a time. Every question has a synchronized six-minute countdown.</p><p><b>3. Show each file.</b> The projector displays the evidence, purpose, rule, givens, focused table and live participation totals.</p><p><b>4. Review unlocked evidence.</b> After the last statistical question in each file, students see the recovered physical clues. No extra question is required.</p><p><b>5. Collect convictions.</b> Each student votes once. Only after voting closes do the results appear.</p><p><b>6. Reveal and review.</b> The culprit and step-by-step solutions remain sealed until you click Reveal.</p></div></section>','guide-page')}
 function lab(){
  const lessons=[
  {number:1,title:'Normal Distribution & the Z-Table',context:'Recognize unlikely measurements without confusing statistical rarity with guilt.',topics:[
