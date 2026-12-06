@@ -1149,3 +1149,38 @@ button.outline:hover:not(:disabled),.home-page .museum-secondary-action:hover{
  .student-page .sc-all-content .sc-museum-story{grid-template-columns:1fr!important}
  .student-page .sc-all-content .sc-story-image{max-height:230px;overflow:hidden}
 }
+
+/* Simplification finish: remove duplicate homepage CTAs and redundant form labels. */
+.home-page .museum-poster{
+ grid-template-rows:auto auto!important;
+}
+.home-page .museum-poster .museum-poster-ctas{display:none!important}
+.home-page .museum-art-focus{
+ grid-row:1 / 3!important;max-height:320px!important;
+}
+.home-page .archive-access-grid.sc-home-actions{
+ margin-top:12px!important;
+}
+.student-page .sc-easy-task .sc-task-answer .answer-area>p{
+ display:none!important;
+}
+.student-page .sc-easy-task .sc-task-answer .answer-area>.eyebrow{
+ display:none!important;
+}
+.student-page .sc-all-content>section>h3{
+ font:650 1rem/1.4 'Inter',sans-serif!important;
+ color:#232329!important;
+ margin:0 0 8px!important;
+}
+.student-page .sc-all-content>section>p{
+ font:.86rem/1.65 'Inter',sans-serif!important;
+ color:#48484e!important;
+}
+@media(max-width:650px){
+ .home-page .museum-poster{
+  grid-template-rows:auto auto auto!important;
+ }
+ .home-page .museum-poster-headline{grid-row:1!important}
+ .home-page .museum-art-focus{grid-row:2!important;max-height:220px!important}
+ .home-page .museum-poster-byline{grid-row:3!important}
+}
