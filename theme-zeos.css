@@ -1184,3 +1184,172 @@ button.outline:hover:not(:disabled),.home-page .museum-secondary-action:hover{
  .home-page .museum-art-focus{grid-row:2!important;max-height:220px!important}
  .home-page .museum-poster-byline{grid-row:3!important}
 }
+
+/* Clue clarity v41 — short facts first, complete original record on demand */
+.app-shell .new-evidence-stage{
+ border:1px solid #e4e4e7!important;border-radius:20px!important;
+ background:#fff!important;box-shadow:none!important;padding:22px!important;
+}
+.app-shell .new-evidence-heading h2{
+ font:750 clamp(1.5rem,3vw,2.2rem)/1.14 'Inter',sans-serif!important;
+ letter-spacing:-.05em!important;color:#19191d!important;margin:5px 0 7px!important;
+}
+.app-shell .new-evidence-heading p{
+ font:400 .86rem/1.55 'Inter',sans-serif!important;color:#62626b!important;
+ margin:0 0 16px!important;
+}
+.app-shell .new-evidence-grid,.app-shell .evidence-reward-grid{gap:13px!important}
+.app-shell .new-evidence-grid:has(.sc-clue-card:only-child){
+ grid-template-columns:1fr!important;
+}
+.app-shell .sc-clue-card{
+ padding:17px 19px!important;transform:none!important;
+ background:#fff!important;color:#17171b!important;border:1px solid #dedee2!important;
+ border-radius:17px!important;box-shadow:none!important;
+ display:block!important;max-width:none!important;min-width:0!important;
+}
+.app-shell .sc-clue-top{
+ display:flex;align-items:center;justify-content:space-between;
+ flex-wrap:wrap;gap:8px;margin:0 0 11px;
+ font:700 .68rem/1.35 'Inter',sans-serif!important;color:#79162f!important;
+ letter-spacing:.045em!important;
+}
+.app-shell .sc-clue-time{
+ font:600 .75rem/1.4 'Inter',sans-serif!important;
+ color:#5b424b!important;letter-spacing:0!important;
+ white-space:nowrap;
+}
+.app-shell .sc-clue-card>h3{
+ font:750 clamp(1.2rem,2.1vw,1.52rem)/1.25 'Inter',sans-serif!important;
+ letter-spacing:-.04em!important;color:#141419!important;
+ margin:0 0 12px!important;max-width:none!important;
+}
+.app-shell .sc-clue-meaning{
+ font:400 .91rem/1.56 'Inter',sans-serif!important;
+ color:#37373c!important;
+ margin:0!important;background:#f8f3f5!important;
+ border-radius:12px!important;padding:12px 13px!important;
+}
+.app-shell .sc-clue-meaning strong{
+ display:block;color:#750d2b!important;margin:0 0 4px;
+ font:700 .75rem/1.4 'Inter',sans-serif!important;
+}
+.app-shell .sc-clue-document{
+ margin:12px 0 0!important;border:1px solid #e5e3e5!important;
+ border-radius:12px!important;background:#fff!important;overflow:hidden!important;
+}
+.app-shell .sc-clue-document>summary{
+ display:flex!important;align-items:center;justify-content:space-between;
+ cursor:pointer;gap:10px;list-style:none;padding:12px 13px!important;
+ color:#5b545a!important;font:600 .8rem/1.35 'Inter',sans-serif!important;
+}
+.app-shell .sc-clue-document>summary::-webkit-details-marker{display:none}
+.app-shell .sc-clue-document>summary:after{
+ content:"+";font:700 1.3rem 'Inter',sans-serif;color:#750d2b;
+}
+.app-shell .sc-clue-document[open]>summary:after{content:"−"}
+.app-shell .sc-clue-document[open]>summary{border-bottom:1px solid #e8e6e8!important}
+.app-shell .sc-clue-complete{
+ position:relative!important;padding:14px!important;
+ background:#fafafa!important;border:0!important;
+ color:#35353b!important;
+}
+.app-shell .sc-clue-complete .reward-head{
+ display:flex!important;font:600 .6rem 'Inter',sans-serif!important;
+ border-color:#e1dedf!important;color:#797078!important;
+}
+.app-shell .sc-clue-complete .reward-stamp{
+ display:inline-block!important;position:static!important;
+ transform:none!important;opacity:1!important;
+ border:1px solid #c69caa!important;border-radius:8px!important;
+ padding:5px 7px!important;margin:9px 0 3px!important;
+ font:650 .65rem 'Inter',sans-serif!important;color:#7c3345!important;
+}
+.app-shell .sc-clue-complete .reward-document{
+ margin:9px 0!important;padding:0!important;display:flex!important;
+ justify-content:space-between!important;align-items:start;gap:12px!important;
+}
+.app-shell .sc-clue-complete .reward-document h4{
+ font:700 1rem/1.35 'Inter',sans-serif!important;color:#2a2228!important;
+ letter-spacing:-.02em!important;margin:5px 0 0!important;
+}
+.app-shell .sc-clue-complete .reward-document .eyebrow{font-size:.61rem!important}
+.app-shell .sc-clue-complete .reward-time{
+ font:700 .87rem/1.3 'Inter',sans-serif!important;color:#750d2b!important;
+ white-space:nowrap!important;flex-shrink:0;
+}
+.app-shell .sc-clue-complete .reward-copy,
+.app-shell .sc-clue-complete .reward-reason p{
+ font:400 .82rem/1.65 'Inter',sans-serif!important;color:#48444a!important;
+}
+.app-shell .sc-clue-complete .reward-reason{border-top:1px solid #dedbde!important}
+.app-shell .sc-clue-complete .reward-reason b{
+ font:650 .72rem 'Inter',sans-serif!important;color:#750d2b!important
+}
+.app-shell .sc-clue-complete .evidence-facsimile{
+ border:1px solid #e0dadb!important;border-radius:12px!important;
+ padding:12px!important;background:#fff!important;overflow:hidden!important;
+}
+.app-shell .sc-clue-complete .fake-doc-row{
+ display:grid!important;grid-template-columns:minmax(72px,96px) minmax(0,1fr) auto!important;
+ gap:7px!important;align-items:center!important;
+}
+.app-shell .sc-clue-complete .fake-doc-row>span{
+ font:700 .78rem/1.2 'Inter',sans-serif!important;white-space:nowrap!important;
+}
+.app-shell .sc-clue-complete .fake-doc-row>b{font-size:.75rem!important;overflow-wrap:anywhere}
+.app-shell .sc-clue-complete .fake-doc-row>em{font-size:.58rem!important}
+.app-shell .sc-clue-complete .clock-comparison{
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+.app-shell .sc-clue-complete .clock-comparison>div{
+ background:#f3f1f2!important;border:1px solid #e1dde0!important;
+ border-radius:10px!important;padding:9px!important;min-width:0!important;
+}
+.app-shell .sc-clue-complete .clock-comparison strong{
+ color:#651a30!important;font:700 clamp(1rem,2.3vw,1.45rem)/1.2 'Inter',sans-serif!important;
+ white-space:normal!important;
+}
+.app-shell .sc-clue-complete .clock-comparison :is(small,span){color:#5a4b53!important;font-size:.62rem!important}
+.student-page .sc-unlock-inline{
+ margin:11px 0 0!important;scroll-margin-top:16px!important;
+}
+.student-page .sc-unlock-inline>.sc-clue-card{
+ background:#fff!important;border-color:#b78a98!important;
+ box-shadow:0 3px 18px #750d2b10!important;
+}
+.student-page .sc-unlock-inline .sc-clue-top{font-size:.72rem!important}
+.student-page .sc-casebook-content .evidence-reward-grid{
+ grid-template-columns:1fr!important;gap:11px!important;
+}
+.student-page .sc-clue-progress{
+ margin-top:12px;border:1px solid #e2e1e4;border-radius:12px;overflow:hidden;
+}
+.student-page .sc-clue-progress>summary{
+ cursor:pointer;list-style:none;padding:12px 14px;
+ font:600 .77rem 'Inter',sans-serif;color:#62626b;
+}
+.student-page .sc-clue-progress>summary::-webkit-details-marker{display:none}
+.student-page .sc-clue-progress .evidence-ledger{
+ padding:10px!important;margin:0!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+.student-page .sc-clue-progress .evidence-ledger-entry{min-height:68px!important;border-radius:10px!important}
+.projection .sc-clue-card{padding:12px 15px!important}
+.projection .sc-clue-card>h3{font-size:1.45rem!important}
+.projection .sc-clue-meaning{font-size:1rem!important}
+@media(max-width:650px){
+ .app-shell .new-evidence-stage{padding:15px!important}
+ .app-shell .new-evidence-grid{grid-template-columns:1fr!important}
+ .app-shell .sc-clue-card{padding:14px!important}
+ .app-shell .sc-clue-card>h3{font-size:1.15rem!important}
+ .app-shell .sc-clue-meaning{font-size:.83rem!important}
+ .app-shell .sc-clue-complete .fake-doc-row{
+  grid-template-columns:minmax(72px,94px) minmax(0,1fr)!important;
+  align-items:start!important
+ }
+ .app-shell .sc-clue-complete .fake-doc-row>em{grid-column:2!important;text-align:left!important}
+ .app-shell .sc-clue-complete .clock-comparison{gap:6px!important}
+ .app-shell .sc-clue-complete .clock-comparison strong{font-size:1.02rem!important}
+ .app-shell .sc-clue-complete{padding:10px!important}
+ .app-shell .sc-clue-complete .reward-document{flex-wrap:wrap!important}
+}
