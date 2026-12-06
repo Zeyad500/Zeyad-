@@ -1,0 +1,609 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+/* StatCrime — ZeOS-inspired neutral dashboard visual system
+   Presentation-only: no investigation/game state or statistics are altered. */
+:root{
+ color-scheme:light;
+ --ex-bg:#f7f7f8;--ex-cream:#ffffff;--ex-cream2:#f6f6f7;
+ --ex-ink:#121212;--ex-red:#141414;--ex-orange:#141414;
+ --ex-wine:#171717;--ex-copper:#8e8e93;--ex-mist:#e6e6e8;
+ --bg:#f7f7f8;--bg2:#ffffff;--paper:#ffffff;--paper2:#f5f5f6;
+ --ink:#141414;--blue:#151515;--yellow:#151515;
+ --mint:#757575;--red:#c34343;--cyan:#e5e5e8;
+ --display:'Inter',Arial,sans-serif;--script:'Inter',Arial,sans-serif;
+ --zo-bg:#f7f7f8;--zo-card:#fff;--zo-subtle:#f4f4f5;--zo-line:#e4e4e7;
+ --zo-text:#151515;--zo-muted:#707074;--zo-r:23px;--zo-r-sm:13px;
+}
+html,body{background:var(--zo-bg)!important;color:var(--zo-text)!important}
+body{font-family:'Inter',Arial,sans-serif!important;line-height:1.55}
+body::before{display:none!important}
+:where(h1,h2,h3,h4),.museum-section h2,.museum-section h3,
+.museum-poster-headline,.museum-poster-byline span,
+.student-page .museum-mobile-heading h1,.student-page .museum-method-card h2{
+ font-family:'Inter',Arial,sans-serif!important;letter-spacing:-.055em!important;font-style:normal!important;
+}
+h1,h2,h3{font-weight:700!important;line-height:1.14!important}
+h1{font-size:clamp(2.2rem,4.5vw,4.1rem)!important}
+h2{font-size:clamp(1.65rem,2.8vw,2.6rem)!important}
+h3{font-size:clamp(1.24rem,2.2vw,1.75rem)!important}
+.eyebrow,.archive-breadcrumb{font-family:'Inter',Arial,sans-serif!important;font-size:.67rem!important;font-weight:600!important;letter-spacing:.04em!important;color:var(--zo-muted)!important}
+p,.quiet,.archive-description p{font-family:'Inter',Arial,sans-serif;color:var(--zo-muted)}
+button,.archive-action,.museum-poster-ctas a,.nav-join{
+ font-family:'Inter',Arial,sans-serif!important;
+ text-transform:none!important;letter-spacing:0!important;
+ border-radius:var(--zo-r-sm)!important;font-weight:600!important;
+ box-shadow:none!important;transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+button,.archive-action{
+ background:#151515!important;color:#fff!important;border:1px solid #151515!important;
+}
+button:hover:not(:disabled),.archive-action:hover{
+ background:#343436!important;border-color:#343436!important;filter:none!important;
+}
+button.outline,.archive-action.outline{
+ background:#fff!important;color:#151515!important;border:1px solid var(--zo-line)!important;
+}
+button.outline:hover{background:var(--zo-subtle)!important}
+input,textarea,select,.museum-answer-panel input{
+ border:1px solid #dedee2!important;border-radius:12px!important;
+ background:#fafafa!important;color:#18181b!important;
+ box-shadow:none!important;font-family:'Inter',Arial,sans-serif!important;
+}
+input:focus,textarea:focus,select:focus{border-color:#757575!important;box-shadow:0 0 0 3px #15151517!important}
+:where(button,a,input,select,textarea,summary):focus-visible{
+ outline:3px solid #9d9da3!important;outline-offset:3px!important
+}
+.app-shell{color:var(--zo-text);background:var(--zo-bg)!important;max-width:1700px}
+.app-shell:not(.home-page){padding:0 clamp(12px,2.5vw,36px) 25px}
+.app-shell:not(.home-page) .museum-masthead{
+ background:#fff!important;border:1px solid var(--zo-line)!important;border-radius:18px!important;
+ margin:14px auto 22px!important;box-shadow:none;height:64px;
+}
+.museum-masthead .museum-brand,.masthead .museum-brand,
+.student-page .museum-brand{
+ font:700 1.32rem/1.2 'Inter',Arial,sans-serif!important;
+ letter-spacing:-.06em!important;text-transform:none!important;
+ color:#141414!important;
+}
+.museum-menu-plus{font-family:'Inter',Arial,sans-serif!important;color:#151515!important}
+.masthead.museum-masthead .masthead-primary a{color:#5f5f64!important;font:500 .81rem 'Inter',sans-serif!important}
+.masthead.museum-masthead .masthead-primary a:hover{color:#151515!important}
+.museum-masthead .nav-join{border:1px solid var(--zo-line)!important;background:var(--zo-subtle)!important;color:#181818!important;padding:12px 15px!important}
+.app-shell:not(.home-page) .archive-footer,.home-page .archive-footer{border-color:var(--zo-line)!important;color:#777!important}
+.app-shell:not(.home-page) .archive-footer span,.home-page .archive-footer span{color:#777!important}
+/* Home: ZeOS-like sidebar layout, light workspace, large overview header */
+.app-shell.home-page{
+ display:grid!important;grid-template-columns:244px minmax(0,1fr);grid-template-rows:auto auto;
+ align-items:start;gap:0;max-width:none!important;width:100%!important;margin:0!important;
+ padding:0!important;min-height:100vh;background:var(--zo-bg)!important;box-shadow:none!important;
+}
+.home-page>.museum-masthead{
+ grid-column:1;grid-row:1 / 3;position:sticky;top:0;
+ display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;
+ height:100vh!important;width:100%;gap:24px!important;padding:30px 16px 20px!important;
+ border:0!important;border-right:1px solid var(--zo-line)!important;
+ border-radius:0!important;background:#fff!important;margin:0!important;
+}
+.home-page>.museum-masthead .museum-menu-plus{
+ order:1;display:flex;align-items:center;justify-content:flex-start;
+ padding:14px 14px;background:var(--zo-subtle);border:1px solid var(--zo-line);
+ border-radius:18px;color:transparent!important;font-size:0!important;min-height:96px;
+ text-decoration:none;
+}
+.home-page>.museum-masthead .museum-menu-plus::after{
+ content:"Workspace \A Explore case files and evidence";white-space:pre-line;
+ font:500 .77rem/1.65 'Inter',sans-serif;color:#5c5c62;
+}
+.home-page>.museum-masthead .museum-brand{
+ order:0;display:flex;align-items:center;justify-content:flex-start;
+ height:48px!important;min-height:48px;transform:none!important;white-space:nowrap!important;
+ font-size:1.4rem!important;color:#151515!important;padding:0 8px;
+}
+.home-page>.museum-masthead .museum-brand:before{
+ content:"S";display:inline-flex;justify-content:center;align-items:center;margin-right:11px;
+ color:white;background:#151515;font:600 1.25rem 'Inter',sans-serif;
+ width:42px;height:42px;border-radius:13px;
+}
+.home-page>.museum-masthead .masthead-primary{
+ order:2;display:flex!important;flex-direction:column;gap:6px!important;
+ width:100%;align-items:stretch!important;justify-content:flex-start!important;
+}
+.home-page>.museum-masthead .masthead-primary a{
+ display:block;padding:13px 14px;border-radius:12px;
+ color:#56565c!important;background:transparent;font-weight:500!important;
+}
+.home-page>.museum-masthead .masthead-primary a:first-child{background:#f0f0f1!important;color:#111!important}
+.home-page>.museum-masthead .masthead-primary a:hover{background:var(--zo-subtle)}
+.home-page>.museum-masthead .nav-join{order:3;margin-top:auto;width:100%;justify-content:center;text-align:center}
+.home-page>main{
+ grid-column:2;grid-row:1;min-width:0;max-width:none!important;
+ padding:30px clamp(18px,3.2vw,45px) 0!important;
+}
+.home-page>.archive-footer{
+ grid-column:2;grid-row:2;margin:20px clamp(18px,3.2vw,45px) 22px!important;
+ padding:17px 0!important;max-width:none!important;
+}
+.home-page .museum-exhibition{margin:0}
+.home-page .museum-poster{
+ display:grid!important;
+ grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+ grid-template-rows:auto auto auto 168px auto;
+ gap:16px 22px;align-items:center;
+ padding:clamp(22px,3vw,36px)!important;margin:0;
+ height:auto!important;min-height:0!important;overflow:hidden!important;
+ isolation:isolate;background:#fff!important;
+ border:1px solid var(--zo-line)!important;border-radius:25px!important;
+}
+.home-page .museum-poster > *{
+ position:relative!important;inset:auto!important;
+ top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
+ margin:0!important;transform:none!important;
+}
+.home-page .museum-poster-note,.home-page .museum-floating-art--upper,
+.home-page .museum-floating-art--lower{display:none!important}
+.home-page .museum-poster-headline{
+ grid-column:1;grid-row:1;margin:0!important;
+ justify-self:start;align-self:end;width:100%;text-align:left;
+ color:#121212!important;text-transform:none!important;
+ font-size:clamp(2.45rem,4.25vw,4.85rem)!important;
+ font-weight:800!important;letter-spacing:-.075em!important;
+ line-height:.99!important;pointer-events:auto!important;max-width:100%;
+}
+.home-page .museum-poster-headline span{display:block!important;white-space:normal!important;margin:0!important;letter-spacing:inherit!important}
+.home-page .museum-poster-headline span:first-child{font-size:.43em!important;line-height:1.45!important;font-weight:600}
+.home-page .museum-poster-headline span:nth-child(2),
+.home-page .museum-poster-headline span:nth-child(3){line-height:1.03!important}
+.home-page .museum-art-focus{
+ grid-column:2;grid-row:1 / 4;display:block;
+ height:100%!important;min-height:300px!important;max-height:490px!important;
+ width:100%!important;aspect-ratio:1/1;
+ justify-self:stretch;align-self:stretch;
+ border:0!important;border-radius:22px!important;overflow:hidden!important;
+}
+.home-page .museum-art-focus .gilt-art,.home-page .museum-art-focus .gilt-art--oval{
+ height:100%!important;width:100%!important;aspect-ratio:auto!important;border-radius:22px!important;
+ overflow:hidden!important;background:#eee;
+}
+.gilt-ornament{display:none!important}
+.home-page .museum-art-focus .gilt-art .gilt-subject,
+.home-page .museum-floating-art .gilt-subject,
+.museum-banner-art .gilt-subject,
+.museum-mobile-art .gilt-subject{
+ clip-path:none!important;inset:0!important;width:100%!important;height:100%!important;
+ border:0!important;border-radius:inherit!important;filter:none!important;
+ object-fit:cover!important;
+}
+.home-page .museum-poster-byline{
+ grid-column:1;grid-row:2;text-align:left!important;max-width:100%!important;
+ justify-self:stretch;align-self:start;padding:0!important;
+}
+.home-page .museum-poster-byline span{
+ font:600 clamp(.95rem,1.22vw,1.15rem)/1.4 'Inter',sans-serif!important;
+ color:#3b3b3d!important;text-transform:none;
+}
+.home-page .museum-poster-byline p{
+ margin:9px 0 0!important;font:400 .9rem/1.6 'Inter',sans-serif!important;
+ color:#737377!important;max-width:490px;
+}
+.home-page .museum-poster-ctas{
+ grid-column:1;grid-row:3;display:flex;flex-wrap:wrap;align-items:center;
+ justify-content:flex-start;gap:10px!important;
+ justify-self:stretch;align-self:start;width:100%!important;max-width:none!important;
+}
+.home-page .museum-poster-ctas a{
+ flex:1 1 168px;min-width:0!important;min-height:48px!important;
+ display:flex;align-items:center;justify-content:center;gap:10px;
+ padding:12px 16px!important;text-decoration:none!important;
+ font-size:.75rem!important;font-weight:600!important;white-space:normal!important;
+ border-radius:13px!important;
+}
+.home-page .museum-primary-action{color:#fff!important;background:#151515!important;border:1px solid #151515!important}
+.home-page .museum-secondary-action{color:#141414!important;background:#fff!important;border:1px solid #dcdce0!important}
+.home-page .museum-secondary-action:hover{background:#f6f6f7!important}
+.home-page .museum-floating-art{
+ display:block;grid-row:4;width:100%!important;height:100%;align-self:stretch!important;
+ justify-self:stretch!important;text-align:left;border:1px solid var(--zo-line);
+ background:#fafafa;border-radius:17px;overflow:hidden;padding:10px;
+}
+.home-page .museum-floating-art--left{grid-column:1}
+.home-page .museum-floating-art--right{grid-column:2}
+.home-page .museum-floating-art .gilt-art{
+ display:block;width:100%!important;height:calc(100% - 20px)!important;
+ aspect-ratio:auto!important;border-radius:11px!important;overflow:hidden!important;
+ background:#eee;
+}
+.home-page .museum-floating-art small{
+ display:block;margin:5px 2px 0;color:#626268!important;
+ font:600 .61rem 'Inter',sans-serif!important;letter-spacing:.03em!important;
+}
+.home-page .museum-exhibition-banner{
+ grid-column:1 / -1;grid-row:5;
+ width:100%!important;min-height:104px!important;height:auto!important;
+ background:#f4f4f5!important;color:#151515!important;border:1px solid var(--zo-line);
+ border-radius:18px!important;display:grid!important;grid-template-columns:74px 1fr auto;
+ gap:14px!important;align-items:center;justify-self:stretch;
+ padding:15px 18px!important;text-decoration:none;
+}
+.home-page .museum-exhibition-banner:hover{background:#ebebed!important}
+.home-page .museum-exhibition-banner .museum-banner-art .gilt-art{
+ width:65px!important;height:70px!important;aspect-ratio:auto!important;
+ border-radius:11px;overflow:hidden;background:#eee;
+}
+.home-page .museum-exhibition-banner i{font:600 .69rem 'Inter',sans-serif!important;color:#757579!important}
+.home-page .museum-exhibition-banner strong{font:700 clamp(1.1rem,1.75vw,1.65rem)/1.22 'Inter',sans-serif!important;color:#181818!important;letter-spacing:-.04em}
+.home-page .museum-exhibition-banner small{font:400 .75rem/1.35 'Inter',sans-serif!important;color:#707075!important;text-transform:none!important}
+.home-page .museum-exhibition-banner>b{font:600 1.4rem 'Inter',sans-serif!important;color:#303034}
+.home-page .museum-section{
+ padding:28px 0 10px!important;margin:0!important;max-width:none!important;
+}
+.home-page .museum-section .archive-section-heading{padding:0 3px;gap:13px}
+.home-page .museum-section .archive-section-heading h2{
+ font:700 clamp(1.65rem,2.5vw,2.35rem)/1.15 'Inter',sans-serif!important;color:#141414!important;
+}
+.home-page .museum-section .archive-section-heading>span{color:var(--zo-muted)!important}
+.home-page .museum-section .archive-person{
+ background:#fff!important;border:1px solid var(--zo-line)!important;
+ border-radius:20px!important;overflow:hidden!important;box-shadow:none!important;
+}
+.home-page .museum-section .suspect-portrait{
+ border:0!important;border-radius:14px!important;overflow:hidden!important;background:#eee!important;
+}
+.home-page .museum-section .suspect-portrait img{border:0!important;filter:none!important}
+.home-page .museum-section .suspect-meta strong,
+.home-page .museum-section .archive-index-row span{color:#171717!important;font-family:'Inter',sans-serif!important}
+.home-page .museum-section .suspect-meta small,
+.home-page .museum-section .suspect-meta p{color:#707075!important}
+.home-page .museum-section .case-map-list{
+ background:#fff;border:1px solid var(--zo-line)!important;border-radius:20px;overflow:hidden;
+ padding:2px 18px;
+}
+.home-page .museum-section .archive-index-row{border-color:var(--zo-line)!important;padding:15px 8px}
+.home-page .museum-section .archive-index-row:last-child{border:0}
+.home-page .museum-section .archive-index-row span{font-size:1.02rem!important;font-weight:600!important}
+.home-page .museum-section .archive-index-row b{font:600 .88rem 'Inter',sans-serif!important;color:#757575!important}
+.home-page .museum-section .archive-index-row small{color:#8b8b90!important}
+.home-page .archive-access-grid{margin-top:22px!important;gap:18px!important}
+.home-page .museum-section .archive-access{
+ border:1px solid var(--zo-line)!important;border-radius:20px!important;
+ background:#fff!important;color:#141414!important;padding:24px!important;min-width:0;
+}
+.home-page .museum-section .archive-access--host{background:#f1f1f2!important}
+.home-page .museum-section .archive-access h3{font-size:1.55rem!important;color:#141414!important}
+.home-page .museum-section .archive-access p,
+.home-page .museum-section .archive-access label{color:#6d6d73!important}
+.home-page .museum-section .archive-access button{background:#151515!important;border-color:#151515!important;border-radius:12px!important}
+.home-page .archive-access button{max-width:none;width:100%;justify-content:center}
+#joinarea,#createarea,#investigation-map,#suspects{scroll-margin-top:18px}
+.home-page .archive-footer{font-family:'Inter',sans-serif!important;font-size:.68rem}
+/* All live investigation surfaces: neutral cards and soft spacing */
+.app-shell:not(.home-page) .archive-breadcrumb{color:#6e6e74!important}
+.app-shell:not(.home-page) .eyebrow{color:#77777c!important}
+.app-shell:not(.home-page) .file-heading h1,
+.app-shell:not(.home-page) .archive-lobby h1,
+.app-shell:not(.home-page) .archive-suspects-section h2,
+.app-shell:not(.home-page) .archive-phase h1,
+.app-shell:not(.home-page) .archive-results h1,
+.app-shell:not(.home-page) .archive-reveal h1,
+.app-shell:not(.home-page) .new-evidence-heading h2,
+.student-page .archive-results h1,
+.student-page .archive-reveal h1{
+ color:#151515!important;font-family:'Inter',sans-serif!important;
+ font-weight:700!important;letter-spacing:-.055em!important;
+}
+.app-shell:not(.home-page) .concept-ribbon,
+.app-shell:not(.home-page) .stage-nav,
+.app-shell:not(.home-page) .story-panel,
+.app-shell:not(.home-page) .given-panel,
+.app-shell:not(.home-page) .rule-panel,
+.app-shell:not(.home-page) .ref-card,
+.app-shell:not(.home-page) .host-controls,
+.app-shell:not(.home-page) .host-attendance,
+.app-shell:not(.home-page) .stats-footer,
+.app-shell:not(.home-page) .archive-lobby-box,
+.app-shell:not(.home-page) .archive-access,
+.app-shell:not(.home-page) .archive-hint-answer,
+.app-shell:not(.home-page) .archive-conviction-form,
+.app-shell:not(.home-page) .archive-interpretation,
+.app-shell:not(.home-page) .new-evidence-stage,
+.app-shell:not(.home-page) .evidence-reward,
+.app-shell:not(.home-page) .official-result-card,
+.app-shell:not(.home-page) .official-graph,
+.app-shell:not(.home-page) .official-hypotheses,
+.app-shell:not(.home-page) .official-test-decision{
+ background:#fff!important;color:#181818!important;
+ border:1px solid var(--zo-line)!important;border-radius:19px!important;
+ box-shadow:none!important;clip-path:none!important;
+}
+.app-shell:not(.home-page) .concept-ribbon{
+ border-left:1px solid var(--zo-line)!important;padding:14px 18px;
+}
+.app-shell:not(.home-page) .concept-ribbon b,
+.app-shell:not(.home-page) .concept-ribbon span,
+.app-shell:not(.home-page) .concept-ribbon small,
+.app-shell:not(.home-page) .given-cell strong,
+.app-shell:not(.home-page) .given-cell span{color:#171717!important}
+.app-shell:not(.home-page) .concept-ribbon small{color:#6c6c72!important}
+.app-shell:not(.home-page) .stage-node b{border-color:#c5c5cb!important;color:#49494d!important;border-radius:50%!important}
+.app-shell:not(.home-page) .stage-node.active b{background:#151515!important;border-color:#151515!important;color:#fff!important}
+.app-shell:not(.home-page) .stage-node.completed b{background:#66666b!important;border-color:#66666b!important;color:#fff!important}
+.app-shell:not(.home-page) .stage-node,.app-shell:not(.home-page) .stage-node small{color:#66666b!important}
+.app-shell:not(.home-page) .clock-box,.student-page .museum-timer-panel .clock-box{
+ clip-path:none!important;background:#f1f1f2!important;color:#151515!important;
+ border:1px solid var(--zo-line)!important;border-radius:17px!important;
+}
+.app-shell:not(.home-page) .clock-box small,
+.app-shell:not(.home-page) .clock-value,
+.student-page .museum-timer-panel .clock-value,
+.student-page .museum-timer-panel .clock-box small{
+ color:#151515!important;font-family:'Inter',sans-serif!important;
+}
+.app-shell:not(.home-page) .clock-value{font-size:clamp(1.6rem,2.6vw,2.5rem)!important;font-weight:700!important}
+.app-shell:not(.home-page) .clock-box.urgent{background:#fff4f3!important;border-color:#db8581!important}
+.app-shell:not(.home-page) .main-question{
+ background:#fff!important;color:#151515!important;
+ border:1px solid var(--zo-line)!important;border-radius:19px!important;
+ padding:18px!important;margin:12px 0!important;
+}
+.app-shell:not(.home-page) .main-question h2{color:#151515!important;font:700 clamp(1.18rem,2vw,1.65rem)/1.25 'Inter',sans-serif!important}
+.app-shell:not(.home-page) .main-question p,
+.app-shell:not(.home-page) .main-question .eyebrow{color:#68686e!important}
+.app-shell:not(.home-page) .archive-question-number{font:700 1.6rem 'Inter',sans-serif!important;color:#67676b!important}
+.app-shell:not(.home-page) .math-rule{font-family:'Cambria Math','DejaVu Serif',Georgia,serif!important;color:#151515!important;letter-spacing:0!important}
+.app-shell:not(.home-page) .archive-photo-mat{background:#f0f0f2!important;border-radius:19px!important}
+.app-shell:not(.home-page) .evidence-photo,
+.app-shell:not(.home-page) .archive-reveal-portrait{
+ border:0!important;border-radius:16px!important;overflow:hidden!important;
+ box-shadow:none!important;transform:none!important;background:#f4f4f5!important;
+}
+.app-shell:not(.home-page) .evidence-photo img{filter:none!important}
+.app-shell:not(.home-page) .stats-footer strong{color:#161616!important}
+.app-shell:not(.home-page) .host-controls button.outline{color:#151515!important;border-color:var(--zo-line)!important;background:#fff!important}
+.app-shell:not(.home-page) .archive-suspects .archive-person{
+ background:#fff!important;border:1px solid var(--zo-line)!important;border-radius:16px!important;box-shadow:none!important
+}
+.app-shell:not(.home-page) .archive-suspects .suspect-portrait{border:0!important;border-radius:12px!important;overflow:hidden!important}
+.app-shell:not(.home-page) .archive-lobby-composition{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(240px,320px);
+ align-items:start;gap:18px!important;min-height:0!important;
+}
+.app-shell:not(.home-page) .archive-lobby-composition > .archive-collage{
+ width:100%!important;max-width:none!important;height:340px!important;min-height:0!important;
+ margin:0!important;transform:none!important;border:1px solid var(--zo-line)!important;
+ border-radius:20px!important;overflow:hidden!important;background:#f5f5f5!important;
+}
+.app-shell:not(.home-page) .archive-lobby-composition .archive-collage > :not(.archive-object--photo){display:none!important}
+.app-shell:not(.home-page) .archive-lobby-composition .archive-object--photo{
+ display:block!important;position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;
+ transform:none!important;box-shadow:none!important;overflow:hidden!important;
+}
+.app-shell:not(.home-page) .archive-lobby-composition .archive-object--photo img{
+ width:100%!important;height:100%!important;object-fit:cover!important;filter:none!important;
+}
+.app-shell:not(.home-page) .archive-lobby-box{position:relative!important;inset:auto!important;transform:none!important;width:100%!important}
+.app-shell:not(.home-page) .archive-lobby-box > strong{color:#171717!important;font:700 2rem 'Inter',sans-serif!important}
+.app-shell:not(.home-page) .archive-person-index{color:#94949a!important}
+.app-shell:not(.home-page) .archive-interpretation,
+.app-shell:not(.home-page) .official-interpretation{color:#151515!important;background:#fff!important}
+.app-shell:not(.home-page) .official-result-card{border-left:1px solid var(--zo-line)!important}
+.app-shell:not(.home-page) .official-conclusion{background:#f6f6f7!important;color:#151515!important;border-radius:12px}
+.app-shell:not(.home-page) .official-graph-caption b{color:#171717!important}
+.app-shell:not(.home-page) .focused-table{border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:12px}
+.app-shell:not(.home-page) .focused-table thead th{background:#f0f0f2!important;color:#29292b!important}
+.app-shell:not(.home-page) .focused-table .intersection{background:#171717!important;border-color:#171717!important;color:#fff!important}
+.app-shell:not(.home-page) .focused-table :is(.focus-row,.focus-col):not(.intersection){
+ background:#e2e2e5!important;color:#202023!important
+}
+.app-shell:not(.home-page) .official-table-note{background:#f4f4f5!important;color:#63636a!important}
+.app-shell:not(.home-page) .minute-warning{border:1px solid #e5bab8!important;background:#fff2f1!important;color:#852c29!important;border-radius:15px!important}
+.app-shell:not(.home-page) .minute-warning :is(strong,span){color:#852c29!important}
+.app-shell:not(.home-page) .error-msg{border-radius:13px!important}
+/* Student: clean stacked cards rather than red exhibition ribbons */
+.student-page,.app-shell.student-page{
+ width:100%!important;max-width:700px!important;margin:0 auto!important;
+ padding:0 0 24px!important;background:#fff!important;color:#151515!important;
+ border-radius:0 0 24px 24px!important;box-shadow:0 12px 48px #1111110c!important;
+}
+.student-page .museum-masthead{
+ background:#fff!important;border-radius:0!important;border:0!important;
+ border-bottom:1px solid var(--zo-line)!important;margin:0!important;
+}
+.student-page .museum-menu-plus:after{color:#151515!important}
+.student-page .museum-masthead:after{color:#73737a!important;font:600 .64rem/1.2 'Inter',sans-serif!important}
+.student-page .student-topline,.student-page .museum-mobile-case,
+.student-page .museum-method-row{background:#fff!important;color:#151515!important}
+.student-page .student-topline{border-color:var(--zo-line)!important}
+.student-page .museum-student-progress{color:#727278!important}
+.student-page .museum-mobile-heading h1{
+ color:#141414!important;font:800 clamp(2.7rem,6.6vw,3.7rem)/1.04 'Inter',sans-serif!important;
+ letter-spacing:-.065em!important;white-space:normal!important
+}
+.student-page .museum-mobile-heading-side{color:#77777b!important;border-color:var(--zo-line)!important}
+.student-page .museum-mobile-case-text p{
+ font:500 clamp(.83rem,2.4vw,1rem)/1.48 'Inter',sans-serif!important;color:#47474b!important
+}
+.student-page .museum-mobile-case-text>span{color:#77777b!important;border-color:var(--zo-line)!important}
+.student-page .museum-mobile-art .gilt-art{
+ width:100%!important;aspect-ratio:4/4.4!important;
+ border-radius:18px!important;overflow:hidden!important;background:#f0f0f2!important;
+}
+.student-page .museum-mobile-art .gilt-subject{border-radius:18px!important}
+.student-page .museum-question-ribbon{
+ color:#151515!important;background:#f6f6f7!important;
+ border:1px solid var(--zo-line)!important;border-radius:18px!important;
+ margin:6px 16px 13px!important;padding:15px!important;gap:12px!important;
+}
+.student-page .museum-question-label{
+ font:700 1.05rem 'Inter',sans-serif!important;color:#171717!important;
+ border-color:#d9d9de!important
+}
+.student-page .museum-question-text strong,.student-page .museum-question-text p{
+ color:#181818!important;font-family:'Inter',sans-serif!important;
+}
+.student-page .museum-question-text p{font-size:clamp(.88rem,2.5vw,1rem)!important}
+.student-page .museum-method-row{
+ gap:10px!important;padding:6px 16px 16px!important;align-items:stretch
+}
+.student-page .museum-method-card{
+ min-width:0;padding:14px!important;background:#fff!important;
+ border:1px solid var(--zo-line)!important;border-radius:17px!important;
+}
+.student-page .museum-method-card+section{border:1px solid var(--zo-line)!important;padding:14px!important}
+.student-page .museum-method-card h2{
+ font:700 1.1rem 'Inter',sans-serif!important;color:#151515!important;margin-bottom:8px!important
+}
+.student-page .museum-method-card .given-cell{border-color:var(--zo-line)!important}
+.student-page .museum-method-card .given-cell :is(strong,span){color:#262628!important}
+.student-page .museum-answer-row{gap:10px!important;padding:4px 16px!important}
+.student-page .museum-timer-panel .clock-box{width:100%!important;padding:14px 10px!important}
+.student-page .museum-timer-panel .clock-value{font-size:clamp(1.65rem,5vw,2.4rem)!important}
+.student-page .museum-answer-panel .archive-answer-form{color:#161616!important}
+.student-page .museum-answer-panel .archive-answer-form .eyebrow,
+.student-page .museum-answer-panel .archive-answer-form label{color:#56565c!important}
+.student-page .museum-answer-panel input{background:#f8f8f9!important;border:1px solid var(--zo-line)!important;border-radius:11px!important;color:#151515!important}
+.student-page .museum-answer-panel .assignment-decision{
+ background:#f7f7f8!important;border:1px solid var(--zo-line)!important;border-radius:13px!important
+}
+.student-page .museum-study-help,.student-page .museum-record-extra,
+.student-page .archive-hint-answer,.student-page .archive-conviction-form,
+.student-page .evidence-ledger-entry,.student-page .archive-reveal{
+ background:#fff!important;color:#141414!important;
+ border:1px solid var(--zo-line)!important;border-radius:17px!important;
+}
+.student-page .museum-study-help summary,.student-page .museum-record-extra summary{color:#151515!important}
+.student-page .evidence-locker-heading h2{color:#151515!important;font-family:'Inter',sans-serif!important}
+.student-page .evidence-ledger-entry.is-found{background:#f3f3f4!important;border-color:#d6d6d9!important}
+.student-page .archive-hint-scene,.student-page .archive-conviction,.student-page .archive-results{background:#fff!important;color:#151515!important}
+.student-page .archive-vote-title b,.student-page .archive-vote-title strong{color:#151515!important}
+/* rounded statistical visuals, smooth outlines and neutral emphasis */
+.vote-bar,.progress-line,.machine-gauge,.audit-records i,.official-alpha{
+ border-radius:999px!important;overflow:hidden!important
+}
+.vote-bar{height:15px!important;background:#e9e9eb!important;border:1px solid #e0e0e4!important}
+.vote-bar span,.progress-line span{
+ display:block;height:100%!important;background:#171717!important;
+ border-radius:999px!important;transition:width .35s ease!important
+}
+.archive-vote-ledger .vote-bar-row{padding:15px 0;border-bottom:1px solid var(--zo-line)}
+.archive-vote-title b{color:#171717!important;font:700 1.25rem 'Inter',sans-serif!important}
+.official-graph svg{overflow:visible}
+.official-graph svg line{stroke-linecap:round!important;stroke-linejoin:round!important}
+.official-graph svg line[stroke="#934850"]{
+ stroke:#171717!important;stroke-width:9!important;stroke-linecap:round!important
+}
+.official-graph svg line[stroke="#7c3440"]{stroke:#55555b!important;stroke-linecap:round!important}
+.official-graph svg line[stroke="#978f80"],
+.official-graph svg line[stroke="#b0a899"]{stroke:#d1d1d6!important}
+.official-graph svg circle{fill:#171717!important;stroke:#fff!important}
+.official-graph svg text{fill:#57575d!important;font-family:'Inter',sans-serif!important}
+.official-graph{border-radius:18px!important}
+.official-graph-caption span{font-family:'Inter',sans-serif!important}
+.official-graph-caption b{color:#181818!important}
+.official-test-decision strong,.official-alpha{border-radius:999px!important;background:#eeeeef!important;color:#29292a!important}
+.archive-fragment--chart svg path{
+ stroke-linecap:round!important;stroke-linejoin:round!important
+}
+.app-shell .stats-bottom,.app-shell .archive-report{color:#171717}
+@media(max-width:1100px){
+ .app-shell.home-page{grid-template-columns:196px minmax(0,1fr)}
+ .home-page>.museum-masthead{padding:23px 12px!important}
+ .home-page>main{padding:24px 20px 0!important}
+ .home-page .museum-poster{padding:23px!important;gap:13px 17px}
+ .home-page .museum-poster-headline{font-size:clamp(2.45rem,4vw,3.8rem)!important}
+ .home-page .museum-art-focus{min-height:270px!important}
+ .home-page .museum-section{padding-top:22px!important}
+ .home-page .archive-access-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:850px){
+ .app-shell.home-page{display:block!important;width:100%!important}
+ .home-page>.museum-masthead{
+  position:relative!important;top:auto!important;width:100%!important;height:70px!important;
+  display:grid!important;grid-template-columns:1fr auto;gap:10px!important;
+  align-items:center!important;justify-content:space-between!important;
+  padding:10px 18px!important;border:0!important;border-bottom:1px solid var(--zo-line)!important;
+ }
+ .home-page>.museum-masthead .museum-brand{
+  grid-column:1!important;order:0!important;justify-self:start!important;
+  margin:0!important;font-size:1.22rem!important;
+ }
+ .home-page>.museum-masthead .museum-brand:before{width:36px;height:36px;border-radius:11px}
+ .home-page>.museum-masthead .museum-menu-plus,
+ .home-page>.museum-masthead .masthead-primary{display:none!important}
+ .home-page>.museum-masthead .nav-join{
+  order:0!important;grid-column:2!important;margin:0!important;justify-self:end;
+  padding:9px 12px!important;width:auto!important;
+ }
+ .home-page>main{padding:17px 15px 0!important}
+ .home-page>.archive-footer{margin:16px!important}
+ .home-page .museum-poster{gap:12px 15px}
+ .home-page .museum-poster-headline{font-size:clamp(2.1rem,5.1vw,3.3rem)!important}
+ .home-page .museum-art-focus{min-height:245px!important}
+ .home-page .museum-section .archive-access-grid{grid-template-columns:1fr}
+ .app-shell:not(.home-page) .archive-lobby-composition{grid-template-columns:1fr}
+ .app-shell:not(.home-page) .archive-lobby-composition>.archive-collage{height:300px!important}
+}
+@media(max-width:600px){
+ .home-page .museum-poster{
+  display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto auto;
+  padding:18px!important;gap:14px!important;
+ }
+ .home-page .museum-poster-headline{
+  grid-column:1!important;grid-row:1!important;
+  font-size:clamp(2.65rem,10vw,4.1rem)!important;
+ }
+ .home-page .museum-poster-headline span:first-child{font-size:.42em!important}
+ .home-page .museum-art-focus{
+  grid-column:1!important;grid-row:2!important;
+  min-height:220px!important;height:260px!important;width:100%!important;
+  aspect-ratio:16/11!important;max-height:270px!important
+ }
+ .home-page .museum-poster-byline{
+  grid-column:1!important;grid-row:3!important;
+  text-align:left!important;padding:0!important
+ }
+ .home-page .museum-poster-ctas{
+  grid-column:1!important;grid-row:4!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important
+ }
+ .home-page .museum-poster-ctas a{
+  width:100%!important;flex:0 0 auto!important;min-height:48px!important
+ }
+ .home-page .museum-floating-art{display:none!important}
+ .home-page .museum-exhibition-banner{
+  grid-column:1!important;grid-row:5!important;
+  grid-template-columns:58px minmax(0,1fr) 15px!important;
+  min-height:94px!important;padding:10px!important
+ }
+ .home-page .museum-exhibition-banner .museum-banner-art .gilt-art{width:51px!important;height:58px!important}
+ .home-page .museum-exhibition-banner strong{font-size:1.09rem!important}
+ .home-page .museum-exhibition-banner small{font-size:.63rem!important}
+ .home-page .museum-section{padding:20px 0 0!important}
+ .home-page .archive-index-row{grid-template-columns:33px minmax(0,1fr) 50px!important;gap:8px!important}
+ .home-page .archive-section-heading{align-items:start}
+ .home-page .archive-section-heading>span{font-size:.58rem!important;max-width:100px!important}
+ .home-page .archive-access-grid{grid-template-columns:1fr!important}
+ .home-page .museum-section .archive-person{grid-template-columns:88px 1fr!important}
+ .home-page .museum-section .suspect-portrait{height:100px!important;width:83px!important}
+ .home-page .museum-section .archive-access{padding:18px!important}
+ .student-page .museum-mobile-heading{grid-template-columns:minmax(0,1fr) 78px!important}
+ .student-page .museum-mobile-heading h1{font-size:clamp(2.3rem,9vw,3.1rem)!important}
+ .student-page .museum-question-ribbon{grid-template-columns:30% 1fr!important}
+ .student-page .museum-method-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .student-page .museum-answer-row{grid-template-columns:31% minmax(0,1fr)!important}
+ .student-page .museum-method-card{padding:11px!important}
+ .app-shell:not(.home-page) .main-question{padding:13px!important}
+}
+@media(max-width:390px){
+ .student-page .museum-method-row{grid-template-columns:1fr!important}
+ .student-page .museum-answer-row{grid-template-columns:1fr!important}
+ .student-page .museum-mobile-visual{grid-template-columns:45% 1fr!important}
+ .student-page .museum-question-ribbon{grid-template-columns:1fr!important;gap:7px!important}
+ .student-page .museum-question-label{border:0!important;padding:0!important}
+ .home-page .museum-poster-headline{font-size:clamp(2.2rem,10.5vw,3.1rem)!important}
+}
+@media print{
+ html,body,.app-shell{background:#fff!important}
+ .app-shell:not(.home-page) .official-result-card,.official-graph{break-inside:avoid}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
