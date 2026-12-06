@@ -147,10 +147,12 @@ function museumPoster(){
 }
 
 function intro(){return '<section class="museum-exhibition" id="case-home">'+museumPoster()+'</section>'+
+ '<div class="archive-access-grid museum-section"><section id="joinarea" class="archive-access archive-access--student"><span class="eyebrow">INVESTIGATOR ACCESS / 01</span><h3>Enter the investigation.</h3><p>Use the six-character code from your presenter. Every solved question unlocks a new museum record.</p><label for="room-input">YOUR ROOM CODE</label><input id="room-input" maxlength="6" autocomplete="off" placeholder="ABC123"/><button onclick="joinRoomFromHome()" class="archive-action">JOIN THE CASE <span>↗</span></button></section>'+
+ '<section id="createarea" class="archive-access archive-access--host"><span class="eyebrow">PRESENTER ACCESS / 02</span><h3>Open the exhibition.</h3><p>Start a live investigation for the class, with timed questions, physical clues, and a final suspect vote.</p><label for="mode-input">SELECT THE GAME MODE</label><select id="mode-input"><option value="assignment">Official project · 6 required tasks</option><option value="presentation">Original practice · 15 questions</option><option value="comprehensive">Full practice bank · 30 questions</option></select><button onclick="createRoom()" class="archive-action archive-action--yellow">CREATE SESSION <span>↗</span></button></section></div>'+
+ '<details class="sc-home-case"><summary><span><b>Explore the case</b><small>The three suspects and all five investigation files</small></span></summary><div class="sc-home-case-content">'+
  '<section class="archive-suspects-section museum-section" id="suspects"><div class="archive-section-heading"><div><span class="eyebrow">THE PERSONS OF INTEREST / 01—03</span><h2>The suspects</h2></div><span>THREE STORIES. ONE MISSING DIAMOND.</span></div>'+suspects()+'</section>'+
  '<section class="archive-timeline museum-section" id="investigation-map"><div class="archive-section-heading"><div><span class="eyebrow">THE INVESTIGATION</span><h2>Five sealed files</h2></div><span>UNLOCK CLUES BY SOLVING THE STATISTICS</span></div><div class="case-map-list">'+OFFICIAL_TITLES.map((n,i)=>'<div class="archive-index-row"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+esc(n)+'</span><small>FILE '+String(i+1).padStart(2,'0')+'</small></div>').join('')+'</div></section>'+
- '<div class="archive-access-grid museum-section"><section id="joinarea" class="archive-access archive-access--student"><span class="eyebrow">INVESTIGATOR ACCESS / 01</span><h3>Enter the investigation.</h3><p>Use the six-character code from your presenter. Every solved question unlocks a new museum record.</p><label for="room-input">YOUR ROOM CODE</label><input id="room-input" maxlength="6" autocomplete="off" placeholder="ABC123"/><button onclick="joinRoomFromHome()" class="archive-action">JOIN THE CASE <span>↗</span></button></section>'+
- '<section id="createarea" class="archive-access archive-access--host"><span class="eyebrow">PRESENTER ACCESS / 02</span><h3>Open the exhibition.</h3><p>Start a live investigation for the class, with timed questions, physical clues, and a final suspect vote.</p><label for="mode-input">SELECT THE GAME MODE</label><select id="mode-input"><option value="assignment">Official project · 6 required tasks</option><option value="presentation">Original practice · 15 questions</option><option value="comprehensive">Full practice bank · 30 questions</option></select><button onclick="createRoom()" class="archive-action archive-action--yellow">CREATE SESSION <span>↗</span></button></section></div><div id="error" role="status"></div>'}
+ '</div></details><div id="error" role="status"></div>'}
 
 window.joinRoomFromHome=()=>{const c=document.querySelector('#room-input').value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c))return error('Enter a six-character room code.');location.href='/join/'+c};
 window.createRoom=async()=>{try{const r=await api('create',{mode:document.querySelector('#mode-input').value});save('sc_host_'+r.code,r.hostToken);location.href='/host/'+r.code}catch(e){error(e)}};
@@ -283,13 +285,20 @@ function studentMuseumFile(s,q,photo,ref,answer){
  const l=s.level,file=String(l).padStart(2,'0');
  const record=esc(s.levels?.[l-1]?.[1]||'The museum has opened this sealed evidence file for analysis.');
  const study=s.mode==='assignment'?beginnerBrief(q):'<p>Use the question, given values and formula to solve this task.</p>';
- const progress='<div class="sc-file-progress" aria-label="Investigation progress"><span>FILE '+file+' OF 05</span><span>QUESTION '+(s.questionIndex+1)+' OF '+s.questionsInLevel+'</span></div>';
- const task='<section class="sc-task-card" aria-label="Current statistics task"><div class="sc-task-heading"><span class="eyebrow">SOLVE THIS STATISTICS QUESTION</span>'+timer(s)+'</div>'+warning()+'<h1>'+esc(q[2])+'</h1><p class="sc-task-question">'+esc(q[3])+'</p><div class="sc-formula-preview"><b>Formula</b><span>'+esc(q[4])+'</span></div><div class="sc-task-answer"><h2>Your answer</h2>'+answer+'</div></section>';
- const values='<details class="sc-help-section"><summary><span><b>Given values & full formula</b><small>All variables, numerical values and the rule</small></span></summary><div class="sc-help-inner"><div class="sc-help-columns">'+givens(q)+rulePanel(q)+'</div><p class="sc-original-values"><b>Original values:</b> '+esc(q[5])+'</p></div></details>';
- const story='<details class="sc-help-section"><summary><span><b>Museum evidence & investigation goal</b><small>The original exhibit, story and task purpose</small></span></summary><div class="sc-help-inner sc-museum-story"><div class="sc-story-image">'+photo+'</div><div><span class="eyebrow">EXHIBIT '+file+' / '+esc(caseName(s,l))+'</span><p>'+record+'</p><h3>Investigation goal</h3><p>'+esc(caseGoal(s,l))+'</p></div></div></details>';
- const guide='<details class="sc-help-section"><summary><span><b>Step-by-step learning guide</b><small>The simple explanation, analogy and all solution hints</small></span></summary><div class="sc-help-inner">'+study+'</div></details>';
- const lookup='<details class="sc-help-section"><summary><span><b>Statistics reference & table</b><small>The complete table and lookup guidance</small></span></summary><div class="sc-help-inner">'+ref+'</div></details>';
- return '<section class="sc-student-flow">'+progress+task+'<div class="sc-resource-heading"><h2>Need more information?</h2><p>Nothing is hidden from the investigation. Open any section for full details.</p></div><div class="sc-help-list">'+values+story+guide+lookup+'</div></section>';
+ const progress='<div class="sc-file-progress"><span>FILE '+file+' / 05</span><span>QUESTION '+(s.questionIndex+1)+' / '+s.questionsInLevel+'</span></div>';
+ const task='<section class="sc-task-card sc-easy-task" aria-label="Solve the current question">'+
+ '<div class="sc-task-heading"><span class="eyebrow">YOUR QUESTION</span>'+timer(s)+'</div>'+warning()+
+ '<h1>'+esc(q[2])+'</h1><p class="sc-task-question">'+esc(q[3])+'</p>'+
+ '<div class="sc-easy-hints"><p><b>Given</b> '+esc(q[5])+'</p><p><b>Formula</b> '+esc(q[4])+'</p></div>'+
+ '<div class="sc-task-answer">'+answer+'</div></section>';
+ const details='<details class="sc-all-details"><summary><span><strong>Help & case details</strong><small>Full given values, formula, exhibit, explanation and tables</small></span></summary>'+
+ '<div class="sc-all-content">'+
+ '<section><h2>Given values & full formula</h2><div class="sc-help-columns">'+givens(q)+rulePanel(q)+'</div><p class="sc-original-values"><b>Original values:</b> '+esc(q[5])+'</p></section>'+
+ '<section><h2>Museum evidence & investigation goal</h2><div class="sc-museum-story"><div class="sc-story-image">'+photo+'</div><div><span class="eyebrow">EXHIBIT '+file+' / '+esc(caseName(s,l))+'</span><p>'+record+'</p><h3>Investigation goal</h3><p>'+esc(caseGoal(s,l))+'</p></div></div></section>'+
+ '<section><h2>Step-by-step learning guide</h2>'+study+'</section>'+
+ '<section><h2>Statistics reference & table</h2>'+ref+'</section>'+
+ '</div></details>';
+ return '<section class="sc-student-flow sc-easy-flow">'+progress+task+details+'</section>';
 }
 
 function activeEvidence(s,mode){
@@ -345,7 +354,7 @@ function hostControls(s){
 
 window.hostAction=async(op)=>{if(hostActionInFlight)return;if(op==='reset'&&!confirm('Reset the room and delete all responses and convictions?'))return;hostActionInFlight=true;document.querySelectorAll('.host-controls button,.lobby-screen button[onclick*="hostAction"]').forEach(button=>button.disabled=true);try{await api('host',{code:roomCode,token:hostToken,op});await sync(true)}catch(e){error(e)}finally{hostActionInFlight=false;document.querySelectorAll('.host-controls button,.lobby-screen button[onclick*="hostAction"]').forEach(button=>button.disabled=false)}};
 
-function hostView(s){let body=hostControls(s)+stageNav(s);
+function hostView(s){let body=hostControls(s)+'<details class="sc-host-progress"><summary>See all five files</summary>'+stageNav(s)+'</details>';
  if(s.phase==='lobby')body+=lobby(s,true,false);
  else if(s.phase==='level')body+=activeEvidence(s,'host')+attendancePanel(s);
  else if(s.phase==='evidence'||s.phase==='hint')body+=unlockedEvidencePanel(s,'host');
