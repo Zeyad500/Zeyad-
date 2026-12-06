@@ -78,8 +78,8 @@ function archivalCollage(variant='home'){
  '<div class="archive-fragment archive-fragment--blue" aria-hidden="true"><strong>14 DAY HOLD</strong><span>MUSEUM / EVIDENCE TRANSFER</span><i>CASE 001</i><b>12 : 20 / A.M.</b><small>OBJECT RELEASE — PENDING</small></div>'+
  '<div class="archive-fragment archive-fragment--manila" aria-hidden="true"><small>PORT SAID COLLECTIONS</small><b>OBJECT RECORD</b><p>ACCESS / RESTRICTED</p><span>01 • 05 • 26</span><div class="archive-round-stamp">M<br>01</div></div>'+
  '<div class="archive-fragment archive-fragment--chart" aria-hidden="true"><span>SECURITY TIMELINE</span><svg viewBox="0 0 340 126" preserveAspectRatio="none"><path d="M0 95 L340 95 M0 50 L340 50 M0 18 L340 18" stroke="#b5afa3" stroke-width="1"/><path d="M0 90 L20 87 L44 88 L55 85 L64 42 L74 88 L95 90 L120 85 L139 22 L148 86 L172 87 L194 93 L214 54 L221 90 L240 87 L266 84 L279 31 L287 87 L311 88 L340 87" stroke="#5c676a" stroke-width="2.5" fill="none"/></svg><span>FIG 01 / ALARM RESPONSE</span></div>'+
- '<figure class="archive-object archive-object--photo"><img src="/media/museum-v7.avif" alt="The museum exhibit case with broken glass" loading="eager"/><figcaption>MUSEUM ARCHIVE // EXHIBIT A — 00:20</figcaption></figure>'+
- '<div class="archive-object archive-object--machine" aria-hidden="true"><div class="machine-top"><b>MUSEUM · 01</b><small>SECURITY CONTROL / S-09</small></div><div class="machine-screen"><div class="machine-gauge"><div class="machine-needle"></div></div><div class="machine-display"><span>STATUS</span><b>ACTIVE</b><small>00:20</small></div></div><div class="machine-dash"><div><span class="machine-lamp"></span><small>ON</small></div><div><span class="machine-knob machine-knob--red"></span><small>RESET</small></div><div><span class="machine-knob machine-knob--yellow"></span><small>SYNC</small></div></div><div class="machine-label">AUTOMATED ALARM CONSOLE · 001</div></div>'+
+ '<figure class="archive-object archive-object--photo"><img src="/media/museum-v7.avif" alt="The museum exhibit case with broken glass" loading="eager"/><figcaption>MUSEUM ARCHIVE // EXHIBIT A — 12:20 AM</figcaption></figure>'+
+ '<div class="archive-object archive-object--machine" aria-hidden="true"><div class="machine-top"><b>MUSEUM · 01</b><small>SECURITY CONTROL / S-09</small></div><div class="machine-screen"><div class="machine-gauge"><div class="machine-needle"></div></div><div class="machine-display"><span>STATUS</span><b>ACTIVE</b><small>12:20 AM</small></div></div><div class="machine-dash"><div><span class="machine-lamp"></span><small>ON</small></div><div><span class="machine-knob machine-knob--red"></span><small>RESET</small></div><div><span class="machine-knob machine-knob--yellow"></span><small>SYNC</small></div></div><div class="machine-label">AUTOMATED ALARM CONSOLE · 001</div></div>'+
  (isHome?'<aside class="archive-info"><span>COLLECTION / 001</span><strong>The Midnight Heist</strong><p>Five evidence files. Three suspects. One final conviction.</p><a href="#createarea" class="archive-yellow">OPEN THE CASE ↗</a><span class="archive-dot" aria-hidden="true">●</span></aside>':'')+
  (isJoin?'<div class="archive-pin" aria-hidden="true">EVIDENCE<br>SEALED</div>':'')+'</div>';
 }
@@ -217,18 +217,30 @@ function beginnerBrief(q,short=false){
 }
 function evidenceFacsimile(clue){
  const id=clue.id;
- if(id==='1M')return '<div class="evidence-facsimile"><div class="fake-doc-title">SECURITY / RADIO DISPATCH <span>ENTRY 042</span></div><div class="fake-doc-row"><span>00:09</span><b>Panel alarm</b><em>UNVERIFIED</em></div><div class="fake-doc-row confirmed"><span>00:20</span><b>Adam on scene</b><em>RADIO SYNC ✓</em></div><div class="fake-doc-note">Radio receiver clock / independently synchronized</div></div>';
- if(id==='2M')return '<div class="evidence-facsimile"><div class="fake-doc-title">MAINTENANCE REQUEST <span>NO. 0091</span></div><div class="fake-doc-row"><span>22:40</span><b>Panel time drift reported</b><em>OPEN</em></div><div class="fake-doc-tape">CHECK AGAINST SECOND CLOCK</div><div class="fake-doc-note">Repair authorization pending · signature on file</div></div>';
+ if(id==='1M')return '<div class="evidence-facsimile"><div class="fake-doc-title">SECURITY / RADIO DISPATCH <span>ENTRY 042</span></div><div class="fake-doc-row"><span>12:09 AM</span><b>Panel alarm</b><em>UNVERIFIED</em></div><div class="fake-doc-row confirmed"><span>12:20 AM</span><b>Adam on scene</b><em>RADIO SYNC ✓</em></div><div class="fake-doc-note">Radio receiver clock / independently synchronized</div></div>';
+ if(id==='2M')return '<div class="evidence-facsimile"><div class="fake-doc-title">MAINTENANCE REQUEST <span>NO. 0091</span></div><div class="fake-doc-row"><span>10:40 PM</span><b>Panel time drift reported</b><em>OPEN</em></div><div class="fake-doc-tape">CHECK AGAINST SECOND CLOCK</div><div class="fake-doc-note">Repair authorization pending · signature on file</div></div>';
  if(id==='3V')return '<div class="evidence-facsimile"><div class="fake-doc-title">CALIBRATION TRACE <span>SECURITY S-09</span></div><svg class="evidence-trace" viewBox="0 0 340 75" preserveAspectRatio="none" role="img" aria-label="Irregular calibration error signal"><path d="M0 20H340 M0 40H340 M0 60H340" stroke="#aaa695" stroke-width="1" fill="none"/><polyline points="0,40 27,38 55,51 80,12 111,46 130,33 150,66 173,19 194,52 220,17 244,49 265,33 291,62 316,19 340,36" stroke="#315969" stroke-width="3" fill="none"/></svg><div class="fake-doc-stamp">OUT OF TOLERANCE</div></div>';
- if(id==='3W')return '<div class="evidence-facsimile clock-proof"><div class="fake-doc-title">TWO INDEPENDENT TIME SOURCES <span>CASE EVENT 001</span></div><div class="clock-comparison"><div><small>MUSEUM PANEL</small><strong>00:09</strong><span>UNRELIABLE</span></div><div><small>REFERENCE CLOCK</small><strong>00:13</strong><span>VERIFIED</span></div></div><div class="fake-doc-note">Verified alarm → guard arrival at 00:20 = 7 minutes</div></div>';
+ if(id==='3W')return '<div class="evidence-facsimile clock-proof"><div class="fake-doc-title">TWO INDEPENDENT TIME SOURCES <span>CASE EVENT 001</span></div><div class="clock-comparison"><div><small>MUSEUM PANEL</small><strong>12:09 AM</strong><span>UNRELIABLE</span></div><div><small>REFERENCE CLOCK</small><strong>12:13 AM</strong><span>VERIFIED</span></div></div><div class="fake-doc-note">Verified alarm → guard arrival at 12:20 AM = 7 minutes</div></div>';
  if(id==='4P')return '<div class="evidence-facsimile"><div class="fake-doc-title">AUDIT EXCEPTION REGISTER <span>100 RECORDS</span></div><div class="audit-records">'+Array.from({length:50},(_,i)=>'<i class="'+(i<12?'fault':'')+'"></i>').join('')+'</div><div class="fake-doc-note">12 shaded blocks represent 24 records flagged for manual verification in a 100-record sample. The specific theft-night record is on the exception list.</div></div>';
- if(id==='5P')return '<div class="evidence-facsimile"><div class="fake-doc-title">RESTRICTED AREA LOG <span>IDENTITY REDACTED</span></div><div class="fake-doc-row confirmed"><span>00:14</span><b>VAULT DOOR</b><em>BADGE C-03</em></div><div class="fake-doc-row"><span>00:16</span><b>LOADING DOCK</b><em>VIDEO RECORD</em></div><div class="fake-doc-tape">BADGE OWNER: █████████</div></div>';
+ if(id==='5P')return '<div class="evidence-facsimile"><div class="fake-doc-title">RESTRICTED AREA LOG <span>IDENTITY REDACTED</span></div><div class="fake-doc-row confirmed"><span>12:14 AM</span><b>VAULT DOOR</b><em>BADGE C-03</em></div><div class="fake-doc-row"><span>12:16 AM</span><b>LOADING DOCK</b><em>VIDEO RECORD</em></div><div class="fake-doc-tape">BADGE OWNER: █████████</div></div>';
  return '';
 }
 
 function evidenceArtifact(clue,mini=false){
  if(!clue)return '';
- return '<article class="evidence-reward '+(mini?'evidence-reward--mini':'')+'"><div class="reward-head"><span>STATCRIME / ARCHIVE ACCESS</span><span class="reward-file-id">FILE '+esc(clue.id)+'</span></div><div class="reward-stamp">'+esc(clue.tag)+'</div><div class="reward-document"><div><span class="eyebrow">RETRIEVED DOCUMENT · '+esc(clue.type)+'</span><h3>'+esc(clue.title)+'</h3></div><div class="reward-time">'+esc(clue.stamp)+'</div></div>'+evidenceFacsimile(clue)+'<p class="reward-copy">'+esc(clue.body)+'</p><div class="reward-reason"><b>EVIDENCE NOTE</b><p>'+esc(clue.connection)+'</p></div></article>';
+ const title=clue.simple||clue.title;
+ const meaning=clue.meaning||clue.connection;
+ return '<article class="evidence-reward sc-clue-card '+(mini?'evidence-reward--mini':'')+'" aria-label="Unlocked evidence '+esc(clue.id)+'">'+
+ '<div class="sc-clue-top"><span>CLUE '+esc(clue.id)+' UNLOCKED</span><span class="sc-clue-time">'+esc(clue.stamp)+'</span></div>'+
+ '<h3>'+esc(title)+'</h3>'+
+ '<p class="sc-clue-meaning"><strong>What it means</strong>'+esc(meaning)+'</p>'+
+ '<details class="sc-clue-document"><summary>See the complete evidence record</summary><div class="sc-clue-complete">'+
+ '<div class="reward-head"><span>STATCRIME / ARCHIVE ACCESS</span><span class="reward-file-id">FILE '+esc(clue.id)+'</span></div>'+
+ '<div class="reward-stamp">'+esc(clue.tag)+'</div>'+
+ '<div class="reward-document"><div><span class="eyebrow">RETRIEVED DOCUMENT · '+esc(clue.type)+'</span><h4>'+esc(clue.title)+'</h4></div><div class="reward-time">'+esc(clue.stamp)+'</div></div>'+
+ evidenceFacsimile(clue)+
+ '<p class="reward-copy">'+esc(clue.body)+'</p><div class="reward-reason"><b>EVIDENCE NOTE</b><p>'+esc(clue.connection)+'</p></div>'+
+ '</div></details></article>';
 }
 function uniqueClues(s){
  const entries=[...(Array.isArray(s.caseBoard)?s.caseBoard:[]),...(Array.isArray(s.me?.unlockedEvidence)?s.me.unlockedEvidence:[])];
@@ -237,14 +249,17 @@ function uniqueClues(s){
 function evidenceLocker(s){
  if(s.mode!=='assignment')return '';
  const clues=uniqueClues(s),earned=new Set(clues.map(c=>c.id)),all=['1M','2M','3V','3W','4P','5P'];
- return '<details class="evidence-locker sc-casebook" id="caseboard" aria-label="Investigator evidence locker"><summary class="sc-casebook-summary"><span><b>My evidence casebook</b><small>Open your recovered clues and all six document slots</small></span><strong>'+clues.length+' / 6 unlocked</strong></summary><div class="sc-casebook-content"><p>These physical records are unlocked by completing the statistics and are saved for your final decision.</p>'+
- '<div class="evidence-ledger">'+all.map((id,i)=>'<div class="evidence-ledger-entry '+(earned.has(id)?'is-found':'')+'"><span>'+String(i+1).padStart(2,'0')+'</span><b>'+esc(earned.has(id)?clues.find(x=>x.id===id).title:'SEALED · '+id)+'</b><small>'+(earned.has(id)?'RECOVERED':'LOCKED')+'</small></div>').join('')+'</div>'+
- '<div class="evidence-reward-grid">'+clues.map(c=>evidenceArtifact(c)).join('')+'</div></div></details>';
+ return '<details class="evidence-locker sc-casebook" id="caseboard" aria-label="Your recovered evidence">'+
+ '<summary class="sc-casebook-summary"><span><b>My evidence</b><small>See everything you have recovered so far</small></span><strong>'+clues.length+' / 6</strong></summary>'+
+ '<div class="sc-casebook-content">'+
+ (clues.length?'<div class="evidence-reward-grid">'+clues.map(c=>evidenceArtifact(c)).join('')+'</div>':'<p>No clues yet. Solve a statistics question to uncover evidence.</p>')+
+ '<details class="sc-clue-progress"><summary>See all six evidence slots</summary><div class="evidence-ledger">'+all.map((id,i)=>'<div class="evidence-ledger-entry '+(earned.has(id)?'is-found':'')+'"><span>'+String(i+1).padStart(2,'0')+'</span><b>'+esc(earned.has(id)?clues.find(x=>x.id===id).title:'SEALED · '+id)+'</b><small>'+(earned.has(id)?'RECOVERED':'LOCKED')+'</small></div>').join('')+'</div></details>'+
+ '</div></details>';
 }
 function currentEvidenceReveal(s){
  const items=Array.isArray(s.currentEvidence)?s.currentEvidence:[];
  if(s.mode!=='assignment'||!items.length)return '';
- return '<section class="new-evidence-stage"><div class="new-evidence-heading"><span class="eyebrow">FILE CONTENTS UNSEALED / AVAILABLE TO EVERYONE</span><h2>Evidence unlocked.</h2><p>The recovered records are ready to inspect.</p></div><div class="new-evidence-grid">'+items.map(x=>evidenceArtifact(x)).join('')+'</div></section>';
+ return '<section class="new-evidence-stage"><div class="new-evidence-heading"><span class="eyebrow">FILE COMPLETED</span><h2>Here’s what you found</h2><p>Read each new clue. Tap for the complete original evidence only if you want more detail.</p></div><div class="new-evidence-grid">'+items.map(x=>evidenceArtifact(x)).join('')+'</div></section>';
 }
 
 function officialAnswerBox(q,s){
@@ -257,7 +272,7 @@ function officialAnswerBox(q,s){
  }else{
   html+='<p>Calculate the test statistic, then select your conclusion at <b>α=0.05</b>.</p><label for="test-stat">TEST STATISTIC<input id="test-stat" inputmode="decimal" autocomplete="off" placeholder="Z, t or χ² result" value="'+esc(saved.statistic||'')+'" '+(done||timedOut?'disabled':'')+'/></label><fieldset class="assignment-decision"><legend>DECISION ABOUT H₀</legend><label><input type="radio" name="assignment-decision" value="reject" '+(saved.decision==='reject'?'checked':'')+' '+(done||timedOut?'disabled':'')+'/> Reject H₀ (significant)</label><label><input type="radio" name="assignment-decision" value="fail" '+(saved.decision==='fail'?'checked':'')+' '+(done||timedOut?'disabled':'')+'/> Fail to reject H₀ (not significant)</label></fieldset>';
  }
- if(done)html+='<div class="success-msg">'+(s.me?.answerStatus?.[id]?'Correct! You recovered a new physical record.':'Attempt recorded. The evidence has been released, and we will explain the math at the end.')+'</div><a href="#caseboard" class="open-caseboard" onclick="document.getElementById(&quot;caseboard&quot;)?.setAttribute(&quot;open&quot;,&quot;&quot;)">OPEN YOUR UNLOCKED EVIDENCE ↓</a>';
+ if(done)html+='<div class="success-msg">'+(s.me?.answerStatus?.[id]?'Correct! You recovered a new physical record.':'Attempt recorded. The evidence has been released, and we will explain the math at the end.')+'</div><a href="#caseboard" class="open-caseboard" onclick="document.getElementById(&quot;caseboard&quot;)?.setAttribute(&quot;open&quot;,&quot;&quot;)">See all my evidence ↓</a>';
  else html+='<button class="archive-action archive-action--yellow answer-submit" onclick="submitOfficial(&quot;'+esc(id)+'&quot;,&quot;'+(kind==='official-ci'?'ci':'test')+'&quot;)" '+(timedOut?'disabled':'')+'>Submit answer</button>';
  return html+'<div id="assignment-feedback" role="status" aria-live="polite"></div><small class="quiet">You have up to three tries in six minutes. A correct calculation opens a sealed record. Your final answer is still graded.</small></div>';
 }
@@ -276,7 +291,7 @@ window.submitOfficial=async(id,kind)=>{
   const response=await api('answer',{code:roomCode,token:studentToken,qid:id,value:JSON.stringify(answer)});
   if(!response.submitted){const box=document.querySelector('#assignment-feedback');if(box)box.innerHTML='<div class="guided-feedback"><b>NOT QUITE — TRY AGAIN</b><p>'+esc(response.feedback||'Recheck your equation.')+'</p><small>'+Number(response.triesLeft||0)+' attempt(s) remaining</small></div>';return}
   await sync(true);
-  const el=document.querySelector('#caseboard');if(el){el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'});}
+  const el=document.querySelector('.sc-unlock-inline');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
  }catch(e){error(e)}
 };
 
@@ -309,7 +324,9 @@ function studentMuseumFile(s,q,photo,ref,answer){
  '<section><h2>Step-by-step learning guide</h2>'+study+'</section>'+
  '<section><h2>Statistics reference & table</h2>'+ref+'</section>'+
  '</div></details>';
- return '<section class="sc-student-flow sc-easy-flow">'+progress+task+details+'</section>';
+ const unlocked=s.mode==='assignment'?uniqueClues(s).find(x=>x.id===q[0]):null;
+ const evidence=unlocked?'<section class="sc-unlock-inline" role="status" aria-label="Your newly unlocked evidence">'+evidenceArtifact(unlocked,true)+'</section>':'';
+ return '<section class="sc-student-flow sc-easy-flow">'+progress+task+evidence+details+'</section>';
 }
 
 function activeEvidence(s,mode){
