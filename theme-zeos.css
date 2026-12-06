@@ -610,3 +610,100 @@ input:focus,textarea:focus,select:focus{border-color:#757575!important;box-shado
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
+
+/* Visual regression corrections: prevent implicit third column in the hero grid. */
+.home-page .museum-poster .museum-floating-art--upper,
+.home-page .museum-poster .museum-floating-art--lower{display:none!important}
+.home-page .museum-poster .museum-exhibition-banner{grid-column:1 / -1!important}
+.home-page .museum-poster .museum-floating-art--left{grid-column:1!important;grid-row:4!important}
+.home-page .museum-poster .museum-floating-art--right{grid-column:2!important;grid-row:4!important}
+@media(max-width:600px){
+ .home-page .museum-poster .museum-floating-art--left,
+ .home-page .museum-poster .museum-floating-art--right{display:none!important}
+}
+/* Study Guide and Presenter Guide: neutral, rounded, readable cards. */
+.app-shell.lab-page,.app-shell.guide-page{background:var(--zo-bg)!important;color:#151515!important}
+.app-shell.lab-page main,.app-shell.guide-page main{max-width:1170px!important;margin:0 auto!important;padding:10px 0 30px}
+.app-shell.lab-page .lab-intro h1,.app-shell.guide-page .guide-page h1{
+ font:750 clamp(2rem,4.3vw,3.5rem)/1.13 'Inter',sans-serif!important;
+ color:#141414!important;letter-spacing:-.055em!important
+}
+.app-shell.lab-page .lab-intro>p,.app-shell.guide-page .guide-page>p{
+ color:#64646a!important;font:400 .95rem/1.7 'Inter',sans-serif!important
+}
+.app-shell.lab-page .lab-lesson{
+ margin:14px 0!important;padding:0;overflow:hidden;
+ background:#fff!important;color:#151515!important;
+ border:1px solid var(--zo-line)!important;border-radius:19px!important;
+ box-shadow:none!important
+}
+.app-shell.lab-page .lab-lesson>summary{
+ padding:20px 22px!important;gap:15px!important;background:#fff!important;
+ border-bottom:0!important
+}
+.app-shell.lab-page .lab-lesson[open]>summary{
+ background:#f5f5f6!important;border-bottom:1px solid var(--zo-line)!important
+}
+.app-shell.lab-page .lab-index{
+ font:700 1.25rem 'Inter',sans-serif!important;color:#5e5e65!important
+}
+.app-shell.lab-page .lab-lesson summary small{
+ font:600 .69rem 'Inter',sans-serif!important;color:#88888e!important;letter-spacing:.04em
+}
+.app-shell.lab-page .lab-lesson summary strong{
+ font:700 clamp(1.05rem,1.7vw,1.45rem)/1.35 'Inter',sans-serif!important;
+ color:#161616!important;letter-spacing:-.035em!important
+}
+.app-shell.lab-page .lab-lesson summary em{
+ font:400 .78rem/1.55 'Inter',sans-serif!important;color:#73737a!important
+}
+.app-shell.lab-page .lab-chevron{
+ font:400 1.4rem 'Inter',sans-serif!important;color:#66666b!important
+}
+.app-shell.lab-page .lab-lesson-body{padding:20px 24px 25px!important}
+.app-shell.lab-page .lab-topic{border-color:var(--zo-line)!important;margin-bottom:19px!important}
+.app-shell.lab-page .lab-topic h3{
+ font:700 clamp(1rem,1.5vw,1.17rem)/1.35 'Inter',sans-serif!important;
+ color:#171717!important;letter-spacing:-.025em!important
+}
+.app-shell.lab-page .lab-topic p{
+ font:400 .89rem/1.72 'Inter',sans-serif!important;color:#4d4d53!important
+}
+.app-shell.lab-page .lab-example{
+ border:1px solid var(--zo-line)!important;border-left:1px solid var(--zo-line)!important;
+ background:#f6f6f7!important;border-radius:14px!important;padding:17px!important
+}
+.app-shell.lab-page .lab-example strong{
+ color:#191919!important;font:700 .74rem 'Inter',sans-serif!important
+}
+.app-shell.lab-page .lab-example p,
+.app-shell.lab-page .lab-assumption{
+ font:400 .84rem/1.65 'Inter',sans-serif!important;color:#44444a!important
+}
+.app-shell.lab-page .lab-conventions{
+ margin-top:24px!important;padding:26px!important;background:#fff!important;
+ border:1px solid var(--zo-line)!important;border-radius:19px!important;
+ color:#171717!important
+}
+.app-shell.lab-page .lab-conventions h2{font-size:clamp(1.55rem,2.3vw,2.1rem)!important;color:#171717!important}
+.app-shell.lab-page .lab-conventions p{color:#55555b!important;font-family:'Inter',sans-serif!important}
+.app-shell.lab-page .lab-conventions a{
+ background:#151515!important;border:1px solid #151515!important;border-radius:12px!important;
+ color:#fff!important;font:600 .82rem 'Inter',sans-serif!important;padding:12px 16px!important
+}
+.app-shell.guide-page .guide-page{
+ padding:26px!important;background:#fff!important;
+ border:1px solid var(--zo-line)!important;border-radius:22px!important
+}
+.app-shell.guide-page .guide-list{border-color:var(--zo-line)!important}
+.app-shell.guide-page .guide-list p{
+ max-width:none!important;border-color:var(--zo-line)!important;
+ color:#55555b!important;font:400 .91rem/1.65 'Inter',sans-serif!important
+}
+.app-shell.guide-page .guide-list b{color:#171717!important}
+@media(max-width:600px){
+ .app-shell.lab-page main,.app-shell.guide-page main{padding:5px 0 20px!important}
+ .app-shell.lab-page .lab-lesson>summary{grid-template-columns:33px minmax(0,1fr) 17px!important;padding:16px!important;gap:9px!important}
+ .app-shell.lab-page .lab-lesson-body{padding:14px 16px!important}
+ .app-shell.lab-page .lab-conventions,.app-shell.guide-page .guide-page{padding:18px!important}
+}
