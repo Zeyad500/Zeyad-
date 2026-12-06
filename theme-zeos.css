@@ -975,3 +975,16 @@ button.outline:hover:not(:disabled),.home-page .museum-secondary-action:hover{
  .student-page .sc-file-progress{font-size:.63rem}
  .student-page .sc-task-card h1{font-size:1.4rem!important}
 }
+
+/* A hidden timer alert must never reserve space before the final minute. */
+.student-page .sc-task-card .minute-warning:not(.show),
+.sc-live-file .minute-warning:not(.show){display:none!important}
+.student-page .sc-task-card .minute-warning.show,
+.sc-live-file .minute-warning.show{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ margin:8px 0 12px!important;border-radius:12px!important;
+ background:#fff4f4!important;border:1px solid #e5c9c9!important;
+ color:#86303a!important;
+}
+.student-page .sc-task-card .minute-warning.show .warning-icon,
+.sc-live-file .minute-warning.show .warning-icon{border-color:#86303a!important}
