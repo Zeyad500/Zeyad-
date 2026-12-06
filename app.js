@@ -258,7 +258,7 @@ function officialAnswerBox(q,s){
   html+='<p>Calculate the test statistic, then select your conclusion at <b>α=0.05</b>.</p><label for="test-stat">TEST STATISTIC<input id="test-stat" inputmode="decimal" autocomplete="off" placeholder="Z, t or χ² result" value="'+esc(saved.statistic||'')+'" '+(done||timedOut?'disabled':'')+'/></label><fieldset class="assignment-decision"><legend>DECISION ABOUT H₀</legend><label><input type="radio" name="assignment-decision" value="reject" '+(saved.decision==='reject'?'checked':'')+' '+(done||timedOut?'disabled':'')+'/> Reject H₀ (significant)</label><label><input type="radio" name="assignment-decision" value="fail" '+(saved.decision==='fail'?'checked':'')+' '+(done||timedOut?'disabled':'')+'/> Fail to reject H₀ (not significant)</label></fieldset>';
  }
  if(done)html+='<div class="success-msg">'+(s.me?.answerStatus?.[id]?'Correct! You recovered a new physical record.':'Attempt recorded. The evidence has been released, and we will explain the math at the end.')+'</div><a href="#caseboard" class="open-caseboard" onclick="document.getElementById(&quot;caseboard&quot;)?.setAttribute(&quot;open&quot;,&quot;&quot;)">OPEN YOUR UNLOCKED EVIDENCE ↓</a>';
- else html+='<button class="archive-action archive-action--yellow answer-submit" onclick="submitOfficial(&quot;'+esc(id)+'&quot;,&quot;'+(kind==='official-ci'?'ci':'test')+'&quot;)" '+(timedOut?'disabled':'')+'>SUBMIT BOTH FIELDS ↗</button>';
+ else html+='<button class="archive-action archive-action--yellow answer-submit" onclick="submitOfficial(&quot;'+esc(id)+'&quot;,&quot;'+(kind==='official-ci'?'ci':'test')+'&quot;)" '+(timedOut?'disabled':'')+'>Submit answer</button>';
  return html+'<div id="assignment-feedback" role="status" aria-live="polite"></div><small class="quiet">You have up to three tries in six minutes. A correct calculation opens a sealed record. Your final answer is still graded.</small></div>';
 }
 window.submitOfficial=async(id,kind)=>{
@@ -285,14 +285,25 @@ function studentMuseumFile(s,q,photo,ref,answer){
  const l=s.level,file=String(l).padStart(2,'0');
  const record=esc(s.levels?.[l-1]?.[1]||'The museum has opened this sealed evidence file for analysis.');
  const study=s.mode==='assignment'?beginnerBrief(q):'<p>Use the question, given values and formula to solve this task.</p>';
+ // The original assessed question and all assumptions remain unchanged inside Help & case details.
+ const simple={
+  '1M':['Find the guard’s usual response time','Calculate the 95% confidence interval for the average response. Enter its lower and upper limits in minutes.'],
+  '2M':['Is the guard’s average different from 7 minutes?','Calculate the t statistic, then decide whether the difference is significant at the 5% level.'],
+  '3V':['How much does the clock error vary?','Find the 95% confidence interval for the clock-error variance, in minutes squared.'],
+  '3W':['Is the clock less reliable than expected?','Calculate the χ² statistic and test whether its error variance exceeds 0.25 min² at the 5% level.'],
+  '4P':['How often are the alarm records wrong?','Find the 95% confidence interval for the proportion of incorrect timestamps. Enter decimal limits.'],
+  '5P':['Is the malfunction rate above 10%?','Calculate Z and decide whether the faulty-record rate is significantly above 10% at the 5% level.']
+ };
+ const taskText=s.mode==='assignment'&&simple[q[0]]?simple[q[0]]:[q[2],q[3]];
  const progress='<div class="sc-file-progress"><span>FILE '+file+' / 05</span><span>QUESTION '+(s.questionIndex+1)+' / '+s.questionsInLevel+'</span></div>';
  const task='<section class="sc-task-card sc-easy-task" aria-label="Solve the current question">'+
  '<div class="sc-task-heading"><span class="eyebrow">YOUR QUESTION</span>'+timer(s)+'</div>'+warning()+
- '<h1>'+esc(q[2])+'</h1><p class="sc-task-question">'+esc(q[3])+'</p>'+
+ '<h1>'+esc(taskText[0])+'</h1><p class="sc-task-question">'+esc(taskText[1])+'</p>'+
  '<div class="sc-easy-hints"><p><b>Given</b> '+esc(q[5])+'</p><p><b>Formula</b> '+esc(q[4])+'</p></div>'+
  '<div class="sc-task-answer">'+answer+'</div></section>';
- const details='<details class="sc-all-details"><summary><span><strong>Help & case details</strong><small>Full given values, formula, exhibit, explanation and tables</small></span></summary>'+
+ const details='<details class="sc-all-details"><summary><span><strong>Help & case details</strong><small>Full original question, formulas, exhibit, explanation and tables</small></span></summary>'+
  '<div class="sc-all-content">'+
+ '<section><h2>Original statistics question</h2><h3>'+esc(q[2])+'</h3><p>'+esc(q[3])+'</p></section>'+
  '<section><h2>Given values & full formula</h2><div class="sc-help-columns">'+givens(q)+rulePanel(q)+'</div><p class="sc-original-values"><b>Original values:</b> '+esc(q[5])+'</p></section>'+
  '<section><h2>Museum evidence & investigation goal</h2><div class="sc-museum-story"><div class="sc-story-image">'+photo+'</div><div><span class="eyebrow">EXHIBIT '+file+' / '+esc(caseName(s,l))+'</span><p>'+record+'</p><h3>Investigation goal</h3><p>'+esc(caseGoal(s,l))+'</p></div></div></section>'+
  '<section><h2>Step-by-step learning guide</h2>'+study+'</section>'+
@@ -315,7 +326,7 @@ function activeEvidence(s,mode){
   return '<section class="evidence-screen archive-evidence-screen sc-live-file '+(mode==='host'?'host-evidence':'')+'">'+(mode==='projection'?stageNav(s):'')+header+question+overview+'<div class="sc-live-response">'+counters(s)+warning()+'</div>'+details+'</section>';
  }
  const done=Object.prototype.hasOwnProperty.call(s.me?.answers||{},q[0]),timedOut=Number(s.timeRemaining)<=0;
- const answer=s.mode==='assignment'?officialAnswerBox(q,s):'<div class="answer-area archive-answer-form">'+(q[7]?'<fieldset class="choice-fieldset"><legend>YOUR ANSWER / QUESTION '+q[0]+'</legend><div class="option-stack">'+q[7].map((opt,i)=>'<label><input type="radio" name="choice" value="'+i+'" '+(done?'disabled':'')+' '+(String(s.me?.answers?.[q[0]])===String(i)?'checked':'')+'/> '+esc(opt)+'</label>').join('')+'</div></fieldset>':'<label for="answer-field">YOUR ANSWER / QUESTION '+q[0]+'</label><input id="answer-field" inputmode="decimal" autocomplete="off" placeholder="Enter your calculated result" value="'+esc(s.me?.answers?.[q[0]]||'')+'" '+(done||timedOut||s.paused?'disabled':'')+'/>')+(done?'<div class="success-msg">Recorded in the case file. The answer key remains sealed until the reveal.</div>':'<button class="answer-submit archive-action archive-action--yellow" onclick="submitAnswer(&quot;'+q[0]+'&quot;,'+(q[7]?'true':'false')+')" '+(timedOut||s.paused?'disabled':'')+'>SUBMIT TO ARCHIVE <span>↗</span></button>')+'<span class="quiet">'+(timedOut?'The six-minute window is closed.':s.paused?'The host has paused the timer.':'One submission per question. Your answer is private.')+'</span></div>';
+ const answer=s.mode==='assignment'?officialAnswerBox(q,s):'<div class="answer-area archive-answer-form">'+(q[7]?'<fieldset class="choice-fieldset"><legend>YOUR ANSWER / QUESTION '+q[0]+'</legend><div class="option-stack">'+q[7].map((opt,i)=>'<label><input type="radio" name="choice" value="'+i+'" '+(done?'disabled':'')+' '+(String(s.me?.answers?.[q[0]])===String(i)?'checked':'')+'/> '+esc(opt)+'</label>').join('')+'</div></fieldset>':'<label for="answer-field">YOUR ANSWER / QUESTION '+q[0]+'</label><input id="answer-field" inputmode="decimal" autocomplete="off" placeholder="Enter your calculated result" value="'+esc(s.me?.answers?.[q[0]]||'')+'" '+(done||timedOut||s.paused?'disabled':'')+'/>')+(done?'<div class="success-msg">Recorded in the case file. The answer key remains sealed until the reveal.</div>':'<button class="answer-submit archive-action archive-action--yellow" onclick="submitAnswer(&quot;'+q[0]+'&quot;,'+(q[7]?'true':'false')+')" '+(timedOut||s.paused?'disabled':'')+'>Submit answer</button>')+'<span class="quiet">'+(timedOut?'The six-minute window is closed.':s.paused?'The host has paused the timer.':'One submission per question. Your answer is private.')+'</span></div>';
  return studentMuseumFile(s,q,photo,ref,answer);
 }
 
