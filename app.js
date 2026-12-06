@@ -255,7 +255,7 @@ function officialAnswerBox(q,s){
  }else{
   html+='<p>Calculate the test statistic, then select your conclusion at <b>α=0.05</b>.</p><label for="test-stat">TEST STATISTIC<input id="test-stat" inputmode="decimal" autocomplete="off" placeholder="Z, t or χ² result" value="'+esc(saved.statistic||'')+'" '+(done||timedOut?'disabled':'')+'/></label><fieldset class="assignment-decision"><legend>DECISION ABOUT H₀</legend><label><input type="radio" name="assignment-decision" value="reject" '+(saved.decision==='reject'?'checked':'')+' '+(done||timedOut?'disabled':'')+'/> Reject H₀ (significant)</label><label><input type="radio" name="assignment-decision" value="fail" '+(saved.decision==='fail'?'checked':'')+' '+(done||timedOut?'disabled':'')+'/> Fail to reject H₀ (not significant)</label></fieldset>';
  }
- if(done)html+='<div class="success-msg">'+(s.me?.answerStatus?.[id]?'Correct! You recovered a new physical record.':'Attempt recorded. The evidence has been released, and we will explain the math at the end.')+'</div><a href="#caseboard" class="open-caseboard">OPEN YOUR UNLOCKED EVIDENCE ↓</a>';
+ if(done)html+='<div class="success-msg">'+(s.me?.answerStatus?.[id]?'Correct! You recovered a new physical record.':'Attempt recorded. The evidence has been released, and we will explain the math at the end.')+'</div><a href="#caseboard" class="open-caseboard" onclick="document.getElementById(&quot;caseboard&quot;)?.setAttribute(&quot;open&quot;,&quot;&quot;)">OPEN YOUR UNLOCKED EVIDENCE ↓</a>';
  else html+='<button class="archive-action archive-action--yellow answer-submit" onclick="submitOfficial(&quot;'+esc(id)+'&quot;,&quot;'+(kind==='official-ci'?'ci':'test')+'&quot;)" '+(timedOut?'disabled':'')+'>SUBMIT BOTH FIELDS ↗</button>';
  return html+'<div id="assignment-feedback" role="status" aria-live="polite"></div><small class="quiet">You have up to three tries in six minutes. A correct calculation opens a sealed record. Your final answer is still graded.</small></div>';
 }
@@ -274,7 +274,7 @@ window.submitOfficial=async(id,kind)=>{
   const response=await api('answer',{code:roomCode,token:studentToken,qid:id,value:JSON.stringify(answer)});
   if(!response.submitted){const box=document.querySelector('#assignment-feedback');if(box)box.innerHTML='<div class="guided-feedback"><b>NOT QUITE — TRY AGAIN</b><p>'+esc(response.feedback||'Recheck your equation.')+'</p><small>'+Number(response.triesLeft||0)+' attempt(s) remaining</small></div>';return}
   await sync(true);
-  const el=document.querySelector('#caseboard');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  const el=document.querySelector('#caseboard');if(el){el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'});}
  }catch(e){error(e)}
 };
 
