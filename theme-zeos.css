@@ -1355,3 +1355,29 @@ button.outline:hover:not(:disabled),.home-page .museum-secondary-action:hover{
 }
 /* Keep secondary evidence links in the same burgundy palette. */
 .student-page .sc-easy-task .open-caseboard{display:inline-flex!important;align-items:center;color:#750d2b!important;font:650 .79rem 'Inter',sans-serif!important;text-decoration:underline;text-underline-offset:3px}
+
+ 
+/* Museum archive backdrop — background only; maintain projector contrast. */
+html{
+ background:#eee7e3!important;
+}
+body{
+ min-height:100vh;
+ background-color:#eee7e3!important;
+ background-image:linear-gradient(115deg,rgba(250,247,242,.94),rgba(245,235,231,.89) 48%,rgba(234,220,220,.91)),url('/media/museum-v7.avif')!important;
+ background-position:center,center 42%!important;
+ background-size:cover,cover!important;
+ background-repeat:no-repeat!important;
+ background-attachment:fixed!important;
+}
+#app,.app-shell,.app-shell.home-page,.app-shell:not(.home-page){
+ background:transparent!important;
+}
+@media(max-width:760px){
+ body{
+  background-image:linear-gradient(145deg,rgba(250,247,242,.95),rgba(239,226,225,.93)),url('/media/museum-v7.avif')!important;
+  background-position:center,center top!important;
+  background-size:cover,auto 100vh!important;
+  background-attachment:scroll!important;
+ }
+}
